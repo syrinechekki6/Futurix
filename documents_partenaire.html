@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futurix Design Only - Documents</title>
+  <style>
+    body {
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(800px 400px at 10% 20%, rgba(0,242,160,0.06), transparent 10%),
+        radial-gradient(700px 350px at 90% 80%, rgba(0,178,120,0.035), transparent 12%),
+        linear-gradient(180deg,#071017,#04121a);
+    }
+
+    .glass-container {
+      width:90%;
+      max-width:800px;
+      border-radius:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 20px 50px rgba(0,0,0,0.5);
+      padding:40px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    h2 {
+      color:#00f2a0;
+      margin-bottom:20px;
+    }
+
+    #ajouter-document label.btn {
+      display:inline-block;
+      padding:10px 20px;
+      margin-bottom:20px;
+      background: linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+      transition: 0.3s;
+      text-align:center;
+    }
+
+    #ajouter-document label.btn:hover {
+      filter: brightness(1.2);
+    }
+
+    table {
+      width:100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.03);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.35), inset 0 0 30px rgba(0,255,160,0.06);
+    }
+
+    table th, table td {
+      padding:12px 15px;
+      text-align:left;
+      color:white;
+    }
+
+    table th {
+      background: rgba(0,255,160,0.2);
+      font-weight: bold;
+    }
+
+    table tr:nth-child(even) {
+      background: rgba(255,255,255,0.02);
+    }
+
+    table button {
+      padding:5px 10px;
+      margin-right:5px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      color:white;
+      background: rgba(0,255,160,0.8);
+      transition:0.3s;
+    }
+
+    table button:hover {
+      filter: brightness(1.3);
+    }
+
+    .neon-line {
+      width:60%;
+      height:6px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));
+      filter: blur(6px);
+      margin-top:20px;
+    }
+
+    .empty-message {
+      text-align:center;
+      color: rgba(255,255,255,0.7);
+      padding: 20px 0;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass-container">
+
+    <h2>Mes Documents</h2>
+
+    <!-- Bouton pour ajouter un document -->
+    <form id="ajouter-document" enctype="multipart/form-data">
+      <label for="nouveau-fichier" class="btn">Ajouter un document</label>
+      <input type="file" id="nouveau-fichier" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx" style="display:none;">
+    </form>
+
+    <!-- Tableau des documents -->
+    <table id="table-documents">
+      <thead>
+        <tr>
+          <th>Nom du fichier</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-documents">
+        <!-- Si aucun document, on affiche le message -->
+        <tr id="empty-row">
+          <td colspan="4" class="empty-message">Aucun document inséré</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="neon-line"></div>
+
+  </div>
+
+  <script>
+    const tbody = document.getElementById('tbody-documents');
+    const emptyRow = document.getElementById('empty-row');
+    const fileInput = document.getElementById('nouveau-fichier');
+
+    function updateEmptyMessage() {
+      if(tbody.querySelectorAll('tr:not(#empty-row)').length === 0){
+        emptyRow.style.display = '';
+      } else {
+        emptyRow.style.display = 'none';
+      }
+    }
+
+    // Bouton custom pour input file
+    fileInput.addEventListener('change', function() {
+      if(this.files.length > 0) {
+        const file = this.files[0];
+
+        // Ajouter une nouvelle ligne dans le tableau
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+          <td>${file.name}</td>
+          <td>Type inconnu</td>
+          <td>${new Date().toLocaleDateString()}</td>
+          <td>
+            <button onclick="downloadFile('${file.name}')">Télécharger</button>
+            <button onclick="deleteFile('${file.name}', this)">Supprimer</button>
+          </td>
+        `;
+        tbody.appendChild(newRow);
+        updateEmptyMessage();
+      }
+    });
+
+    function downloadFile(filename) {
+      alert("Téléchargement de " + filename);
+    }
+
+    function deleteFile(filename, btn) {
+      if(confirm("Voulez-vous vraiment supprimer " + filename + " ?")) {
+        btn.closest('tr').remove();
+        updateEmptyMessage();
+      }
+    }
+
+    updateEmptyMessage();
+  </script>
+
+</body>
+</html>

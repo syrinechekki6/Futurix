@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Futurix backoffice - Partenaires</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border:1px solid rgba(255,255,255,0.05);
+      padding:8px;
+      text-align:left;
+    }
+    th {
+      background: rgba(0,255,160,0.05);
+    }
+    tr:hover {
+      background: rgba(0,255,160,0.08);
+    }
+    button {
+      padding: 6px 12px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn-modifier {
+      background-color: #00ffaa;
+      color: #04121a;
+    }
+    .btn-modifier:hover {
+      background-color: #00ff99;
+    }
+    .btn-supprimer {
+      background-color: #ff4d4d;
+      color: #04121a;
+    }
+    .btn-supprimer:hover {
+      background-color: #ff1a1a;
+    }
+    .empty-message td {
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      padding: 20px;
+    }
+    h3 {
+      margin-top:0;
+      color:#00ff99;
+    }
+  </style>
+</head>
+<body style="
+  margin:0; 
+  min-height:100vh; 
+  font-family:Inter, Arial, sans-serif; 
+  background: radial-gradient(800px 400px at 10% 20%, rgba(0,242,160,0.04), transparent 8%), 
+              radial-gradient(700px 350px at 90% 80%, rgba(0,178,120,0.02), transparent 10%), 
+              linear-gradient(180deg,#071017,#04121a); 
+  color:#e8fff4; 
+  padding:28px; 
+">
+  <header style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+    <div>
+      <h1 style="margin:0;font-size:24px;">Dashboard Admin</h1>
+      <p style="margin:6px 0 0 0;color: rgba(255,255,255,0.8);">Gestion des partenaires</p>
+    </div>
+  </header>
+
+  <main style="flex:1;">
+    <!-- Section des partenaires -->
+    <section style="border-radius:12px;padding:16px;background:rgba(255,255,255,0.02);box-shadow:0 12px 30px rgba(0,0,0,0.35);">
+      <h3>Liste des Partenaires</h3>
+      <table id="table-partenaires">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Domaine</th>
+            <th>Adresse</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Logo</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="empty-message">
+            <td colspan="8">Aucun partenaire inscrit</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Ligne néon -->
+    <div style="width:60%;height:6px;border-radius:999px;background:linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));filter:blur(6px);margin:30px auto;"></div>
+  </main>
+
+  <script>
+    // Exemple de données simulées
+    let partenaires = []; // vide pour tester le message "aucun partenaire"
+
+    const tbody = document.querySelector("#table-partenaires tbody");
+
+    function afficherPartenaires() {
+      tbody.innerHTML = "";
+
+      if(partenaires.length === 0) {
+        tbody.innerHTML = `<tr class="empty-message"><td colspan="8">Aucun partenaire inscrit</td></tr>`;
+        return;
+      }
+
+      partenaires.forEach((p, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${p.nom}</td>
+          <td>${p.type}</td>
+          <td>${p.domaine}</td>
+          <td>${p.adresse}</td>
+          <td>${p.email}</td>
+          <td>${p.telephone}</td>
+          <td>${p.logo}</td>
+          <td>
+            <button class="btn-modifier" onclick="modifierPartenaire(${index})">Modifier</button>
+            <button class="btn-supprimer" onclick="supprimerPartenaire(${index})">Supprimer</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function supprimerPartenaire(index) {
+      if(confirm(`Voulez-vous vraiment supprimer ${partenaires[index].nom} ?`)) {
+        partenaires.splice(index, 1);
+        afficherPartenaires();
+      }
+    }
+
+    function modifierPartenaire(index) {
+      alert(`Modifier le partenaire : ${partenaires[index].nom} (fonctionnalité à implémenter)`);
+    }
+
+    // Affiche au chargement
+    afficherPartenaires();
+  </script>
+</body>
+</html>

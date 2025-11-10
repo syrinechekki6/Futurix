@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Futurix - Devenir un Partenaire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* ---- Fond général ---- */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(800px 400px at 10% 20%, rgba(0,242,160,0.06), transparent 10%),
+        radial-gradient(700px 350px at 90% 80%, rgba(0,178,120,0.035), transparent 12%),
+        linear-gradient(180deg,#071017,#04121a);
+      color: #fff;
+    }
+
+    /* ---- Conteneur principal en verre ---- */
+    .form-container {
+      width: 90%;
+      max-width: 500px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      backdrop-filter: blur(15px);
+    }
+
+    h2 {
+      text-align: center;
+      color: #00ff99;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 25px;
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    label {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #00ffaa;
+    }
+
+    input, select {
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(11, 10, 10, 0.1);
+      color: rgb(77, 85, 80);
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      background: rgba(0,255,160,0.15);
+      box-shadow: 0 0 8px rgba(0,255,160,0.4);
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px;
+      background: linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.7));
+      color: #04121a;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, rgba(0,255,180,1), rgba(0,255,160,0.9));
+      box-shadow: 0 0 15px rgba(0,255,160,0.6);
+    }
+
+    /* ---- Ligne néon décorative ---- */
+    .neon-line {
+      width: 60%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));
+      filter: blur(6px);
+      margin-top: 25px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>DEVENIR UN PARTENAIRE</h2>
+    <p>Rejoignez notre mission et collaborez avec Futurix.</p>
+
+    <form action="#" method="post" enctype="multipart/form-data">
+      <label for="nom">Nom de l'entreprise / association :</label>
+      <input type="text" id="nom" name="nom" placeholder="Ex : GreenBuild" required>
+
+      <label for="type">Type :</label>
+      <select id="type" name="type" required>
+        <option value=""> Sélectionner </option>
+        <option value="entreprise">Entreprise</option>
+        <option value="association">Association</option>
+      </select>
+
+      <label for="domaine">Domaine :</label>
+      <input type="text" id="domaine" name="domaine" placeholder="Ex : Construction durable" required>
+
+      <label for="adresse">Adresse :</label>
+      <input type="text" id="adresse" name="adresse" placeholder="Ex : 123 Rue de l'Éco, Tunis" required>
+
+      <label for="email">Email :</label>
+      <input type="email" id="email" name="email" placeholder="Ex : contact@greenbuild.com" required>
+
+      <label for="telephone">Téléphone :</label>
+      <input type="tel" id="telephone" name="telephone" placeholder="Ex : +216 12345678" required>
+
+      <label for="mot_de_passe">Mot de passe :</label>
+      <input type="password" id="mot_de_passe" name="mot_de_passe" placeholder="Ex: Q!/896*MOIUghj"  maxlength="8" required>
+      <div id="password-error" class="error-message"></div>
+
+
+      <label for="logo">Logo de l'entreprise / association :</label>
+      <input type="file" id="logo" name="logo" accept="image/*">
+
+      <button type="submit">S'inscrire en tant que partenaire</button>
+    </form>
+
+    <div class="neon-line"></div>
+  </div>
+
+</body>
+</html>

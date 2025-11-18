@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futurix idée form</title>
+</head>
+<body style="
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(800px 400px at 10% 20%, rgba(0,242,160,0.06), transparent 10%),
+    radial-gradient(700px 350px at 90% 80%, rgba(0,178,120,0.035), transparent 12%),
+    linear-gradient(180deg,#071017,#04121a);
+">
+
+  <div style="
+    width:90%;
+    max-width:600px;
+    border-radius:20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  ">
+    <div style="
+      width:100%;
+      background: rgba(255,255,255,0.03);
+      border-radius:16px;
+      padding:24px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 40px rgba(0,255,160,0.08);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    ">
+      <h1 style="color:#ffffff; margin-bottom:20px; text-align:center;">Soumettre une idée</h1>
+
+      <form id="ideeForm" method="POST" action="frontoffice.php" enctype="multipart/form-data" style="
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+        background: rgba(0,0,0,0.3);
+        padding:16px;
+        border-radius:10px;
+        box-shadow:0 0 15px rgba(0,255,160,0.2);
+      ">
+        <label for="title" style="color:#ffffff;">Titre :</label>
+        <input type="text" id="title" name="title" style="width:100%; padding:8px; border-radius:6px; border:none; background:rgba(0,255,160,0.1); color:#ffffff;">
+        <span id="errorTitle" style="color:red; font-size:12px;"></span>
+
+        <label for="description" style="color:#ffffff;">Description :</label>
+        <textarea id="description" name="description" rows="5" style="width:100%; padding:8px; border-radius:6px; border:none; background:rgba(0,255,160,0.1); color:#ffffff;"></textarea>
+        <span id="errorDescription" style="color:red; font-size:12px;"></span>
+
+        <label for="category" style="color:#ffffff;">Catégorie / Thème :</label>
+        <select id="category" name="category" style="width:100%; padding:8px; border-radius:6px; border:none; background:rgba(0,255,160,0.1); color:#ffffff;">
+          <option value="">--Sélectionnez--</option>
+          <option value="Technologie">Technologie</option>
+          <option value="Environnement">Environnement</option>
+          <option value="Éducation">Éducation</option>
+          <option value="Santé">Santé</option>
+          <option value="Humaine">Humaine</option>
+        </select>
+        <span id="errorCategory" style="color:red; font-size:12px;"></span>
+
+        <label for="impact" style="color:#ffffff;">Niveau d'impact :</label>
+        <select id="impact" name="impact" style="width:100%; padding:8px; border-radius:6px; border:none; background:rgba(0,255,160,0.1); color:#ffffff;">
+          <option value="">--Sélectionnez--</option>
+          <option value="Faible">Faible</option>
+          <option value="Moyen">Moyen</option>
+          <option value="Élevé">Élevé</option>
+        </select>
+        <span id="errorImpact" style="color:red; font-size:12px;"></span>
+
+        <label for="importance" style="color:#ffffff;">Pourquoi cette idée est importante :</label>
+        <textarea id="importance" name="importance" rows="4" style="width:100%; padding:8px; border-radius:6px; border:none; background:rgba(0,255,160,0.1); color:#ffffff;"></textarea>
+        <span id="errorImportance" style="color:red; font-size:12px;"></span>
+
+        <label for="priority" style="color:#ffffff;">Niveau de priorité :</label>
+        <input type="range" id="priority" name="priority" min="0" max="100" value="50" step="25" style="width:100%; accent-color:#00ffa0;">
+
+        <label for="file" style="color:#ffffff;">Télécharger un fichier :</label>
+        <input type="file" id="file" name="file" multiple style="width:100%; background:rgba(0,255,160,0.1); color:#ffffff;">
+        <span id="errorFile" style="color:red; font-size:12px;"></span>
+
+        <div style="text-align:center; margin-top:12px;">
+          <button type="submit" style="
+            padding:14px 24px;
+            border:none;
+            border-radius:10px;
+            background:#00ffa0;
+            color:#04121a;
+            font-weight:bold;
+            font-size:16px;
+            cursor:pointer;
+          ">Soumettre</button>
+        </div>
+
+        <div id="formMessage" style="color:red; margin-top:10px; text-align:center;"></div>
+      </form>
+    </div>
+
+    <div style="
+      width:60%;
+      height:6px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));
+      filter: blur(6px);
+      margin-top:20px;
+    "></div>
+
+  </div>
+
+  <script>
+  document.getElementById('ideeForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      ['errorTitle','errorDescription','errorCategory','errorImpact','errorImportance','errorFile','formMessage'].forEach(id => {
+          document.getElementById(id).innerText = '';
+      });
+
+      let title = document.getElementById('title').value.trim();
+      let description = document.getElementById('description').value.trim();
+      let category = document.getElementById('category').value;
+      let impact = document.getElementById('impact').value;
+      let importance = document.getElementById('importance').value.trim();
+      let fileInput = document.getElementById('file');
+      let hasError = false;
+
+      if(title.length < 5){
+          document.getElementById('errorTitle').innerText = 'Le titre doit contenir au moins 5 caractères.';
+          hasError = true;
+      }
+      if(description.length < 10){
+          document.getElementById('errorDescription').innerText = 'La description doit contenir au moins 10 caractères.';
+          hasError = true;
+      }
+      if(category === ""){
+          document.getElementById('errorCategory').innerText = 'Veuillez sélectionner une catégorie.';
+          hasError = true;
+      }
+      if(impact === ""){
+          document.getElementById('errorImpact').innerText = 'Veuillez sélectionner le niveau d\'impact.';
+          hasError = true;
+      }
+      if(importance.length < 10){
+          document.getElementById('errorImportance').innerText = 'Veuillez expliquer pourquoi cette idée est importante (au moins 10 caractères).';
+          hasError = true;
+      }
+
+      for(let i=0;i<fileInput.files.length;i++){
+          if(fileInput.files[i].size > 5*1024*1024){
+              document.getElementById('errorFile').innerText = 'Chaque fichier doit faire moins de 5MB.';
+              hasError = true;
+          }
+      }
+
+      if(!hasError){
+          this.submit();
+      } else {
+          document.getElementById('formMessage').innerText = 'Veuillez corriger les erreurs ci-dessus avant de soumettre.';
+      }
+  });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Futurix backoffice - Partenaires</title>
+  <link rel="stylesheet" href="C:\Users\HP\Desktop\web\projet\suivi2\style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div>
+      <h1>Dashboard Admin</h1>
+      <p>Gestion des partenaires</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="box">
+      <h3>Liste des Partenaires</h3>
+      
+      <table id="table-partenaires">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Domaine</th>
+            <th>Adresse</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Logo</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr class="empty-message">
+            <td colspan="8">Aucun partenaire inscrit</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="line"></div>
+  </main>
+
+  <!-- ========================= -->
+  <!--   JAVASCRIPT INTÉGRÉ     -->
+  <!-- ========================= -->
+  <script>
+    // Exemple de tableau vide pour afficher "Aucun partenaire"
+    let partenaires = [];
+
+    const tbody = document.querySelector("#table-partenaires tbody");
+
+    function afficherPartenaires() {
+      tbody.innerHTML = "";
+
+      if (partenaires.length === 0) {
+        tbody.innerHTML = `<tr class="empty-message"><td colspan="8">Aucun partenaire inscrit</td></tr>`;
+        return;
+      }
+
+      partenaires.forEach((p, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${p.nom}</td>
+          <td>${p.type}</td>
+          <td>${p.domaine}</td>
+          <td>${p.adresse}</td>
+          <td>${p.email}</td>
+          <td>${p.telephone}</td>
+          <td>${p.logo}</td>
+          <td>
+            <button class="btn-modifier" onclick="modifierPartenaire(${index})">Modifier</button>
+            <button class="btn-supprimer" onclick="supprimerPartenaire(${index})">Supprimer</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function supprimerPartenaire(index) {
+      if (confirm(`Voulez-vous vraiment supprimer ${partenaires[index].nom} ?`)) {
+        partenaires.splice(index, 1);
+        afficherPartenaires();
+      }
+    }
+
+    function modifierPartenaire(index) {
+      alert(`Modifier le partenaire : ${partenaires[index].nom} (fonctionnalité à implémenter)`);
+    }
+
+    // Affichage au chargement
+    afficherPartenaires();
+  </script>
+
+</body>
+</html>

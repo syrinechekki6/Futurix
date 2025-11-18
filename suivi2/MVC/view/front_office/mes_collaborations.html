@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Partenaire - Futurix</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      color: #e0e0e0;
+      background:
+        radial-gradient(800px 400px at 10% 20%, rgba(0,242,160,0.06), transparent 10%),
+        radial-gradient(700px 350px at 90% 80%, rgba(0,178,120,0.035), transparent 12%),
+        linear-gradient(180deg,#071017,#04121a);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00ffa0;
+      letter-spacing: 1px;
+    }
+
+    /* -------- Section Profil -------- */
+    .profil {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 30px;
+      margin-bottom: 40px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 30px rgba(0,255,160,0.05);
+    }
+
+    .profil img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00ffa0;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .profil-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .profil-info h3 {
+      color: #00ffa0;
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .profil-info p {
+      margin: 0;
+      color: #ccc;
+      font-size: 15px;
+    }
+
+    /* -------- Tableau Collaborations -------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 40px rgba(0,255,160,0.08);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background: rgba(0,255,160,0.08);
+      color: #00ffa0;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255,255,255,0.02);
+    }
+
+    td {
+      font-size: 15px;
+      color: #ccc;
+    }
+
+    button {
+      padding: 8px 16px;
+      background: linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));
+      border: none;
+      border-radius: 6px;
+      color: #04121a;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, rgba(0,255,180,1), rgba(0,255,140,0.8));
+    }
+
+    .neon-line {
+      width: 60%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));
+      filter: blur(6px);
+      margin-top: 30px;
+    }
+
+    .empty-message {
+      margin-top: 20px;
+      font-style: italic;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- SECTION PROFIL ENTREPRISE -->
+    <div class="profil">
+      <img src="https://via.placeholder.com/120x120.png?text=Logo" alt="Logo de l'entreprise">
+      <div class="profil-info">
+        <h3 id="nom_entreprise">Nom de l’entreprise</h3>
+        <p id="domaine">Domaine : </p>
+        <p id="email">Email : </p>
+        <p id="telephone">Téléphone : </p>
+      </div>
+    </div>
+
+    <!-- SECTION COLLABORATIONS -->
+    <h2>Mes collaborations</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nom du projet</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th>Date de début</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td><button disabled>Voir détails</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="empty-message">Aucune collaboration enregistrée pour le moment.</p>
+
+    <div class="neon-line"></div>
+  </div>
+
+</body>
+</html>

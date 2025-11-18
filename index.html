@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .choice-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .choice-button {
+            display: block;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            background-color: #25b501;
+            color: white;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .choice-button:hover {
+            background-color: #0f3c02;
+        }
+        .choice-button.secondary {
+            background-color: #014222;
+        }
+        .choice-button.secondary:hover {
+            background-color: #0f3c02;
+        }
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenue</h1>
+        <p class="welcome-text">Choisissez une option pour continuer</p>
+        <div class="choice-container">
+            <a href="login.html" class="choice-button">Se connecter</a>
+            <a href="signup.html" class="choice-button secondary">S'inscrire</a>
+        </div>
+    </div>
+</body>
+</html>
+

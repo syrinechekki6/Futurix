@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="control.js" defer></script>
+    <style>
+        .form-fields {
+            display: none;
+        }
+        .form-fields.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="login.html">Connexion</a>
+            <a href="signup.html">Inscription</a>
+        </nav>
+        <h1>Connexion</h1>
+        <form action="javascript:void(0);" method="post" id="loginForm" onsubmit="return false;">
+            <label for="user_type">Type d'utilisateur:</label>
+            <select id="user_type" name="user_type" required>
+                <option value="">Sélectionnez un type</option>
+                <option value="porteur">Porteur d'Idées</option>
+                <option value="donateur">Donateur</option>
+                <option value="entreprise">Entreprise</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <div class="form-fields" id="main-fields">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+
+               <br> <label for="password">Mot de Passe:</label>
+                <input type="password" id="password" name="password" required>
+
+                <input type="submit" value="Se connecter">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+

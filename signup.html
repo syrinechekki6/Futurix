@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="control.js" defer></script>
+    <style>
+        .field-group {
+            display: none;
+        }
+        .field-group.active {
+            display: block;
+        }
+        .form-fields {
+            display: none;
+        }
+        .form-fields.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="login.html">Connexion</a>
+            <a href="signup.html">Inscription</a>
+        </nav>
+        <h1>Inscription</h1>
+        <form action="javascript:void(0);" method="post" id="signupForm" onsubmit="return false;">
+            <label for="user_type">Type d'utilisateur:</label>
+            <select id="user_type" name="user_type" required>
+                <option value="">Sélectionnez un type</option>
+                <option value="porteur">Porteur d'Idées</option>
+                <option value="donateur">Donateur</option>
+                <option value="entreprise">Entreprise</option>
+                <option value="admin">Admin</option>
+            </select>
+            <br>
+            
+            <div class="form-fields" id="main-fields">
+                <label for="username">Username:</label><br>
+                <input type="text" id="username" name="username" required>
+
+                <!-- Fields for Porteur d'Idées and Donateur -->
+                <div class="field-group" id="porteur-donateur-fields">
+                    <label for="nom">Nom:</label><br>
+                    <input type="text" id="nom" name="nom">
+                    <br>
+                    <label for="prenom">Prénom:</label><br>
+                    <input type="text" id="prenom" name="prenom">
+                    <br>
+                    <label for="date_naissance">Date de Naissance:</label>
+                    <br><input type="date" id="date_naissance" name="date_naissance">
+                    <br>
+                    <label for="email" id="email-label" style="display: none;">Email:</label><br>
+                    <input type="email" id="email" name="email" style="display: none;">
+                </div>
+
+                <!-- Fields for Entreprise -->
+                <div class="field-group" id="entreprise-fields">
+                    <label for="nom_entreprise">Nom d'Entreprise:</label>
+                    <br><input type="text" id="nom_entreprise" name="nom_entreprise">
+                    <br>
+                    <label for="lieu">Lieu:</label><br>
+                    <input type="text" id="lieu" name="lieu">
+                    <br>
+                    <label for="domaine">Domaine:</label><br>
+                    <input type="text" id="domaine" name="domaine">
+                </div>
+
+               <br> <label for="password">Mot de Passe:</label><br>
+                <input type="password" id="password" name="password" required minlength="8"><br>
+
+                <label for="confirm_password">Confirmer Mot de Passe:</label><br>
+                <input type="password" id="confirm_password" name="confirm_password" required minlength="8"><br>
+
+                <input type="submit" value="S'inscrire">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+

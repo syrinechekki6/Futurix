@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futurix idée form</title>
+<style>
+html, body {
+  margin:0;
+  padding:0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, #0f5f37, #ffffff);
+}
+
+body {
+  background-image: url('bg.jpeg');
+  background-size: 120%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #fff;
+}
+
+.header {
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  padding: 20px 50px;
+  background: linear-gradient(90deg, rgba(13,31,24,0.8), rgba(15,95,55,0.8));
+  color:#fff;
+  width:100%;
+  box-sizing:border-box;
+  position: sticky;
+  top:0;
+  z-index: 100;
+}
+
+.header .logo { font-size: 1.8rem; font-weight:bold; }
+
+.header nav ul { display:flex; list-style:none; }
+.header nav ul li { margin-left:30px; }
+.header nav ul li a { color:#fff; text-decoration:none; }
+.header nav ul li a:hover { color: rgba(15,95,55,0.8); }
+
+.wrapper {
+  max-width:500px;
+  width:90%;
+  margin:40px auto;
+  background: rgba(0,0,0,0.7);
+  border-radius:15px;
+  padding:25px 20px;
+}
+
+form {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+input, textarea, select {
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:none;
+  background: rgba(15,95,55,0.3);
+  color:#fff;
+}
+
+#customCategoryDiv { display:none; }
+
+button {
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  background-color: rgba(15,95,55,0.8);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover { background-color:#1a3d2f; }
+
+span.error-msg { color:red; font-size:12px; }
+
+@media(max-width:768px){
+  .header { flex-direction:column; padding:15px 20px; }
+  .header nav ul { flex-direction:column; gap:10px; margin-top:10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Futurix</div>
+  <nav>
+    <ul>
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#">À propos</a></li>
+      <li><a href="#">Projets</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="wrapper">
+  <h1 style="text-align:center; margin-bottom:15px;">Soumettre une idée</h1>
+
+  <form id="ideeForm" method="POST" action="frontoffice.php" enctype="multipart/form-data">
+    <label for="title">Titre :</label>
+    <input type="text" id="title" name="title">
+    <span id="errorTitle" class="error-msg"></span>
+
+    <label for="description">Description :</label>
+    <textarea id="description" name="description" rows="4"></textarea>
+    <span id="errorDescription" class="error-msg"></span>
+
+    <label for="category">Catégorie :</label>
+    <select id="category" name="category">
+      <option value="">--Sélectionnez--</option>
+      <option value="Technologie">Technologie</option>
+      <option value="Environnement">Environnement</option>
+      <option value="Éducation">Éducation</option>
+      <option value="Santé">Santé</option>
+      <option value="Humaine">Humaine</option>
+      <option value="Autre">Autre</option>
+    </select>
+
+    <div id="customCategoryDiv">
+      <label>Écrire votre catégorie :</label>
+      <input type="text" id="customCategory" name="other_category">
+    </div>
+    <span id="errorCategory" class="error-msg"></span>
+
+    <label for="impact">Niveau d'impact :</label>
+    <select id="impact" name="impact">
+      <option value="">--Sélectionnez--</option>
+      <option value="Faible">Faible</option>
+      <option value="Moyen">Moyen</option>
+      <option value="Élevé">Élevé</option>
+    </select>
+    <span id="errorImpact" class="error-msg"></span>
+
+    <label for="importance">Pourquoi cette idée est importante :</label>
+    <textarea id="importance" name="importance" rows="3"></textarea>
+    <span id="errorImportance" class="error-msg"></span>
+
+    <label for="priority">Niveau de priorité :</label>
+    <input type="range" id="priority" name="priority" min="0" max="100" value="50" step="25">
+
+    <label for="file">Télécharger un fichier :</label>
+    <input type="file" id="file" name="file" multiple>
+    <span id="errorFile" class="error-msg"></span>
+
+    <button type="submit">Soumettre</button>
+    <div id="formMessage" class="error-msg" style="text-align:center; margin-top:10px;"></div>
+  </form>
+</div>
+
+<script>
+const categorySelect = document.getElementById('category');
+const customDiv = document.getElementById('customCategoryDiv');
+categorySelect.addEventListener('change', () => {
+  customDiv.style.display = categorySelect.value === 'Autre' ? 'block' : 'none';
+});
+
+document.getElementById('ideeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  ['errorTitle','errorDescription','errorCategory','errorImpact','errorImportance','errorFile','formMessage']
+  .forEach(id => document.getElementById(id).innerText='');
+
+  let title = document.getElementById('title').value.trim();
+  let description = document.getElementById('description').value.trim();
+  let category = document.getElementById('category').value;
+  let impact = document.getElementById('impact').value;
+  let importance = document.getElementById('importance').value.trim();
+  let fileInput = document.getElementById('file');
+
+  let hasError = false;
+  if(title.length<5){ document.getElementById('errorTitle').innerText='Le titre doit contenir au moins 5 caractères.'; hasError=true;}
+  if(description.length<10){ document.getElementById('errorDescription').innerText='La description doit contenir au moins 10 caractères.'; hasError=true;}
+  if(category===""){ document.getElementById('errorCategory').innerText='Veuillez sélectionner une catégorie.'; hasError=true;}
+  if(impact===""){ document.getElementById('errorImpact').innerText='Veuillez sélectionner un niveau d\'impact.'; hasError=true;}
+  if(importance.length<10){ document.getElementById('errorImportance').innerText='Expliquez pourquoi cette idée est importante.'; hasError=true;}
+
+  for(let f of fileInput.files){
+    if(f.size > 5*1024*1024){ document.getElementById('errorFile').innerText='Chaque fichier doit faire moins de 5MB.'; hasError=true; }
+  }
+
+  if(!hasError) this.submit();
+  else document.getElementById('formMessage').innerText='Veuillez corriger les erreurs.';
+});
+</script>
+
+</body>
+</html>

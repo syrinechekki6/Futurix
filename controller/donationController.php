@@ -4,7 +4,7 @@ require __DIR__ . "/../model/donation.php";
 
 class DonationController{
 
-    // Helper to choose the correct table name. Prefer `quantite`, fallback to `donation` if present.
+    // Helper to choose theeee correct table name. Prefer `quantite`, fallback to `donation` if present.
     private function getTableName(){
         $db = config::getConnexion();
         try{

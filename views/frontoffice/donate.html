@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futurix — Faire un don</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <div style="
+    width:92%;
+    max-width:720px;
+    border-radius:20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    padding:28px 36px;
+    display:flex;
+    gap:20px;
+    flex-direction:column;
+  ">
+
+    <h1 style="margin:0;color:#e8fff4;">Faire un don</h1>
+    <p style="color:rgba(255,255,255,0.75);margin:6px 0 18px 0;">Contribuez à un projet ou faites un don librement.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start;">
+        <div style="padding:16px;border-radius:12px;background:rgba(255,255,255,0.02);box-shadow:0 12px 30px rgba(0,0,0,0.35);">
+        <form id="giveForm" action="../../controller/donationController.php" method="POST" style="display:grid;gap:10px;">
+          <div>
+            <label style="color:rgba(255,255,255,0.9);">Montant (€)</label><br>
+            <input id="amount" name="amount" type="number" min="1" step="0.01" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;">
+            <small class="field-help">Entrez un montant en euros (supérieur à 0)</small>
+            <span class="field-error" id="err_amount"></span>
+          </div>
+          <div>
+            <label style="color:rgba(255,255,255,0.9);">Type de monnaie</label><br>
+            <select id="type" name="type" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;">
+              <option value="">— Choisir —</option>
+              <option value="euro">Euro (€)</option>
+              <option value="dollar">Dollar ($)</option>
+              <option value="dinar">Dinar (د.ج)</option>
+            </select>
+            <small class="field-help">Choisissez la devise du don</small>
+            <span class="field-error" id="err_type"></span>
+          </div>
+          <div>
+            <label style="color:rgba(255,255,255,0.9);">Votre nom / email</label><br>
+            <input id="origin" name="origin" type="text" placeholder="Jean / jean@ex.com" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;">
+            <small class="field-help">Nom ou email (au moins 2 caractères)</small>
+            <span class="field-error" id="err_origin"></span>
+          </div>
+          <div>
+            <label style="color:rgba(255,255,255,0.9);">Projet (optionnel)</label><br>
+            <select id="projectSelect" name="projectId" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;"></select>
+            <small class="field-help">Optionnel — affecter ce don à un projet si souhaité</small>
+            <span class="field-error" id="err_project"></span>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;"><button type="submit" name="submit" style="padding:10px 16px;border-radius:10px;border:none;background:linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));color:#002017;font-weight:600;">Doner</button></div>
+        </form>
+      </div>
+
+      <aside style="padding:16px;border-radius:12px;background:rgba(255,255,255,0.02);box-shadow:0 12px 30px rgba(0,0,0,0.35);">
+        <h4 style="margin-top:0;color:rgba(255,255,255,0.9);">Consulter vos contributions</h4>
+        <p style="color:rgba(255,255,255,0.7);">Entrez votre email/nom pour voir vos dons enregistrés.</p>
+        <input id="viewerOrigin" placeholder="nom ou email" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;margin-bottom:8px;">
+        <button id="viewBtn" style="width:100%;padding:8px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">Voir mes contributions</button>
+        <div id="myContribs" style="margin-top:12px;max-height:260px;overflow:auto;"></div>
+      </aside>
+    </div>
+
+    <div id="message" style="color:rgba(0,255,160,0.9);"></div>
+
+    <div style="width:60%;height:6px;border-radius:999px;background:linear-gradient(90deg, rgba(0,255,160,0.9), rgba(0,200,120,0.6));filter:blur(6px);margin:6px auto 0 auto;"></div>
+  </div>
+
+  <script src="donate.js" defer></script>
+</body>
+</html>

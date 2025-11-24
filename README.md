@@ -1,2 +1,0 @@
-# Futurix
-Web_Project

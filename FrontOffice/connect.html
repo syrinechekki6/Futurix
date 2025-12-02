@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futurix — Connexion</title>
+<style>
+/* ==== Reset ==== */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==== Background ==== */
+body {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* ==== Header ==== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: linear-gradient(90deg, rgba(13,31,24,0.8), rgba(15,95,55,0.8));
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header .logo { 
+  font-size: 1.8rem; 
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+}
+
+.header nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.header nav ul li { margin-left: 30px; }
+.header nav ul li a { color: #fff; text-decoration: none; transition: color 0.3s; }
+.header nav ul li a:hover { color: #00ff7f; }
+.header nav ul li a.active { color: #00ff7f; font-weight: bold; }
+
+/* ==== Loader ==== */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a0f0d 0%, #1a2520 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  flex-direction: column;
+  transition: opacity 0.5s;
+}
+
+.loader-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.loader-ring::before,
+.loader-ring::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+.loader-ring::before {
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 3px solid transparent;
+  border-top-color: #00ff7f;
+  animation: spin 1.2s linear infinite;
+}
+
+.loader-ring::after {
+  top: 15px; left: 15px; right: 15px; bottom: 15px;
+  border: 3px solid transparent;
+  border-top-color: #138f5d;
+  animation: spin 1.8s linear infinite reverse;
+}
+
+.loader-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #00ff7f;
+  text-shadow: 0 0 30px rgba(0,255,127,0.6);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader-text {
+  margin-top: 30px;
+  font-size: 1rem;
+  color: #00ff7f;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ==== Content ==== */
+.content {
+  padding: 150px 50px;
+  text-align: center;
+}
+
+.content h1 {
+  font-size: 3rem;
+  color: #00ff7f;
+  margin-bottom: 20px;
+}
+
+.content p {
+  font-size: 1.2rem;
+  color: #e6ffe6;
+}
+
+/* ==== Footer ==== */
+.footer {
+  padding: 50px;
+  background: linear-gradient(90deg, rgba(13,31,24,0.9), rgba(15,95,55,0.9));
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 768px) {
+  .header { flex-direction: column; padding: 15px 20px; }
+  .header nav ul { flex-direction: column; gap: 10px; margin-top: 10px; }
+  .content { padding: 100px 20px; }
+  .content h1 { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==== Loader ==== -->
+<div id="loader">
+  <div class="loader-ring">
+    <span class="loader-logo">F</span>
+  </div>
+  <div class="loader-text">Chargement</div>
+</div>
+
+<!-- ==== Header ==== -->
+<div class="header">
+  <a href="index_okhra.html" class="logo">Futurix</a>
+  <nav>
+    <ul>
+      <li><a href="index_okhra.html">Accueil</a></li>
+      <li><a href="about.html">À propos</a></li>
+      <li><a href="projects.html">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="connect.html" class="active">Connecte</a></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- ==== Content ==== -->
+<div class="content">
+  <h1>Page de Connexion</h1>
+  <p>Cette page sera bientôt disponible</p>
+</div>
+
+<!-- ==== Footer ==== -->
+<footer class="footer">
+  <p>© 2025 Futurix. Tous droits réservés</p>
+</footer>
+
+<script>
+window.addEventListener('load', function() {
+  const loader = document.getElementById('loader');
+  setTimeout(() => {
+    loader.style.opacity = '0';
+    setTimeout(() => loader.style.display = 'none', 500);
+  }, 1500);
+});
+</script>
+
+</body>
+</html>
+

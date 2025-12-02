@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futurix — Accueil</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Green Colors - Premium Palette */
+    --green: #00ff7f;
+    --green-light: #2fffa5;
+    --green-dark: #00cc66;
+    --green-darker: #138f5d;
+    --green-glow: rgba(0, 255, 127, 0.4);
+    --green-shadow: rgba(0, 255, 127, 0.2);
+    
+    /* Black Colors */
+    --black: #000000;
+    --black-900: #0a0a0a;
+    --black-800: #111111;
+    --black-700: #1a1a1a;
+    --black-600: #222222;
+    
+    /* Text Colors */
+    --text: #e8e8e8;
+    --text-light: #b0b0b0;
+    --text-dark: #808080;
+    
+    /* Borders & Shadows */
+    --border: rgba(0, 255, 127, 0.1);
+    --border-green: rgba(0, 255, 127, 0.3);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-green: rgba(0, 255, 127, 0.3);
+}
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--black);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Animated Background */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: radial-gradient(ellipse at top, #1a1a1a 0%, #000000 50%, #000000 100%);
+}
+
+/* Gradient Orbs */
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: float-orb 20s infinite ease-in-out;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+    animation-duration: 25s;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--green-dark) 0%, transparent 70%);
+    bottom: -150px;
+    right: -150px;
+    animation-duration: 30s;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--green-light) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 35s;
+    animation-delay: -10s;
+}
+
+@keyframes float-orb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -50px) scale(1.1); }
+    66% { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+/* Grid Pattern */
+.grid-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 127, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 127, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-move 20s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes grid-move {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+/* Particles Container */
+.particles-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--green-glow);
+    animation: particle-float 15s infinite ease-in-out;
+}
+
+@keyframes particle-float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Loader */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0f0d 0%, #1a2520 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+    transition: opacity 0.5s;
+}
+
+.loader-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.loader-ring::before,
+.loader-ring::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+}
+
+.loader-ring::before {
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 3px solid transparent;
+    border-top-color: var(--green);
+    animation: spin 1.2s linear infinite;
+}
+
+.loader-ring::after {
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 3px solid transparent;
+    border-top-color: var(--green-darker);
+    animation: spin 1.8s linear infinite reverse;
+}
+
+.loader-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--green);
+    text-shadow: 0 0 30px rgba(0,255,127,0.6);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loader-text {
+    margin-top: 30px;
+    font-size: 1rem;
+    color: var(--green);
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* ==== Header ==== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  padding: 20px 50px;
+  background: linear-gradient(90deg, rgba(13,31,24,0.8), rgba(15,95,55,0.8));
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header .logo { 
+  font-size: 1.8rem; 
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+  }
+
+.header nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.header nav ul li { margin-left: 30px; }
+.header nav ul li a { color: #fff; text-decoration: none; transition: color 0.3s; }
+.header nav ul li a:hover { color: #00ff7f; }
+.header nav ul li a.active { color: #00ff7f; font-weight: bold; }
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #0a0f0d;
+    box-shadow: 0 4px 20px var(--shadow-green);
+  }
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px var(--shadow-green);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--green);
+    border: 2px solid var(--green);
+}
+
+.btn-secondary:hover {
+    background: var(--green);
+    color: #0a0f0d;
+    transform: translateY(-2px);
+}
+
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+  }
+
+/* Hero Section */
+  .hero {
+    padding: 140px 0 100px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 255, 127, 0.1);
+    border: 1px solid var(--border-green);
+    border-radius: 2rem;
+    color: var(--green);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.badge-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 127, 0.2), transparent);
+    animation: badge-glow 3s infinite;
+}
+
+@keyframes badge-glow {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--text) 0%, var(--green) 50%, var(--green-light) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+.title-line {
+    display: block;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 1.35rem;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    max-width: 90%;
+  }
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+/* Hero Image */
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.phone-container {
+    position: relative;
+    animation: float-phone 4s ease-in-out infinite;
+  }
+
+.phone-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.phone-image {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 60px rgba(0, 255, 127, 0.3));
+}
+
+@keyframes float-phone {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+/* Features Section */
+.features {
+    padding: 6rem 0;
+    position: relative;
+    z-index: 10;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-label {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: rgba(0, 255, 127, 0.1);
+    border: 1px solid var(--border-green);
+    border-radius: 2rem;
+    color: var(--green);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--text) 0%, var(--green) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.feature-card {
+    perspective: 1000px;
+    height: 400px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.feature-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 1.5rem;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: rgba(17, 17, 17, 0.6);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-front {
+    background: rgba(17, 17, 17, 0.6);
+}
+
+.card-back {
+    background: rgba(17, 17, 17, 0.8);
+    transform: rotateY(180deg);
+    border-color: var(--border-green);
+    box-shadow: 0 20px 60px var(--shadow-green);
+}
+
+.feature-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.feature-icon {
+    font-size: 3.5rem;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 10px var(--green-glow));
+}
+
+.icon-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: 0.5;
+    transition: opacity 0.4s;
+}
+
+.card-front h3,
+.card-back h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.card-front p,
+.card-back p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+.feature-link a {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.feature-link a:hover {
+    color: var(--green-light);
+    gap: 0.75rem;
+}
+
+.feature-link svg {
+    transition: transform 0.3s;
+}
+
+.feature-link a:hover svg {
+    transform: translateX(5px);
+}
+
+/* Testimonials */
+.testimonials {
+    padding: 6rem 0;
+    position: relative;
+    z-index: 10;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.testimonial-card {
+    perspective: 1000px;
+    height: 400px;
+    cursor: pointer;
+  }
+
+.testimonial-card .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.testimonial-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.testimonial-card .card-front,
+.testimonial-card .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: rgba(17, 17, 17, 0.6);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.testimonial-card .card-front {
+    background: rgba(17, 17, 17, 0.6);
+}
+
+.testimonial-card .card-back {
+    background: rgba(17, 17, 17, 0.8);
+    transform: rotateY(180deg);
+    border-color: var(--border-green);
+    box-shadow: 0 20px 60px var(--shadow-green);
+}
+
+.testimonial-quote {
+    color: var(--green);
+    margin-bottom: 1.5rem;
+    opacity: 0.3;
+}
+
+.testimonial-text {
+    color: var(--text);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+}
+
+.author-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.author-info strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.author-info span {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.testimonial-rating {
+    color: var(--green);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+/* CTA Section */
+.cta {
+    padding: 6rem 0;
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(135deg, rgba(0, 255, 127, 0.1) 0%, rgba(0, 204, 102, 0.1) 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.cta-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--text) 0%, var(--green) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cta p {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+}
+
+.btn-cta {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: #0a0f0d;
+    padding: 1.25rem 3rem;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 30px var(--shadow-green);
+  }
+
+.btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px var(--shadow-green);
+}
+
+/* Footer */
+.footer {
+    background: var(--black-900);
+    color: var(--text);
+    padding: 4rem 0 2rem;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+  }
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-col h3 {
+    color: var(--green);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.footer-col h4 {
+    color: var(--green);
+    margin-bottom: 1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-col a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.footer-col a:hover {
+    color: var(--green);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .features-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .nav-menu {
+        gap: 1.5rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-menu {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="particles-container"></div>
+    <div class="grid-pattern"></div>
+</div>
+
+<!-- Loader -->
+<div id="loader">
+    <div class="loader-ring">
+        <span class="loader-logo">F</span>
+    </div>
+    <div class="loader-text">Chargement</div>
+    </div>
+
+<!-- ==== Header ==== -->
+<div class="header">
+  <a href="index_okhra.html" class="logo">Futurix</a>
+  <nav>
+    <ul>
+      <li><a href="index_okhra.html" class="active">Accueil</a></li>
+      <li><a href="about.html">À propos</a></li>
+      <li><a href="projects.html">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="connect.html">Connecte</a></li>
+    </ul>
+  </nav>
+  </div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+    <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="badge-glow"></span>
+                    Par les six légitimes
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Transformez Vos Idées en Impact Réel</span>
+      </h1>
+                <p class="hero-subtitle">Rejoignez une communauté engagée pour le changement. Soumettez vos idées innovantes et contribuez à créer un avenir meilleur pour tous.</p>
+                <div class="hero-buttons">
+                    <a href="projects.html" class="btn btn-primary">
+                        <span>Découvrir les Projets</span>
+                        <div class="btn-shine"></div>
+                    </a>
+                    <a href="about.html" class="btn btn-secondary">En Savoir Plus</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="phone-container">
+                    <div class="phone-glow"></div>
+                    <img src="impact.png" alt="Futurix" class="phone-image" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Fonctionnalités</span>
+            <h2 class="section-title">Choisissez Votre Rôle</h2>
+            <p class="section-subtitle">Que vous soyez une entreprise, un citoyen ou un donateur, Futurix vous connecte à des projets significatifs.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon">🏢</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Pour les Entreprises</h3>
+                        <p>Parcourez les projets sociaux et environnementaux et soumettez vos propositions avec des prix équitables.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Pour les Entreprises</h3>
+                        <p>Accédez à un portefeuille de projets vérifiés, soumettez des propositions détaillées et suivez l'impact de vos contributions en temps réel.</p>
+                        <div class="feature-link">
+                            <a href="projects.html">
+                                En savoir plus
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon">👥</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Pour les Citoyens</h3>
+                        <p>Soumettez des idées pour améliorer votre communauté et collaborez de manière transparente.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Pour les Citoyens</h3>
+                        <p>Transformez vos idées en projets concrets. Bénéficiez d'un accompagnement personnalisé et d'un suivi transparent de votre projet du début à la fin.</p>
+                        <div class="feature-link">
+                            <a href="projects.html">
+                                En savoir plus
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="feature-icon-wrapper">
+                            <div class="feature-icon">💝</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3>Pour les Donateurs</h3>
+                        <p>Donnez directement aux causes et suivez votre impact en temps réel avec une transparence totale.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Pour les Donateurs</h3>
+                        <p>Choisissez les projets qui vous tiennent à cœur, donnez en toute confiance et suivez l'utilisation de vos dons avec une transparence totale.</p>
+                        <div class="feature-link">
+                            <a href="projects.html">
+                                En savoir plus
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Témoignages</span>
+            <h2 class="section-title">Ce Que Disent Nos Utilisateurs</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="testimonial-quote">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" fill="currentColor" opacity="0.2"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"Futurix a transformé la façon dont nous gérons nos projets communautaires. La transparence et l'efficacité sont remarquables."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"></div>
+                            <div class="author-info">
+                                <strong>Marie Dubois</strong>
+                                <span>Directrice RSE</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Marie Dubois</h3>
+                        <p>"Grâce à Futurix, nous avons pu financer 15 projets communautaires cette année. La plateforme nous permet de suivre chaque euro investi et de voir l'impact réel de nos contributions."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="testimonial-quote">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" fill="currentColor" opacity="0.2"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"En tant que citoyen, j'ai pu voir mon idée devenir réalité grâce à Futurix. Une plateforme exceptionnelle !"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"></div>
+                            <div class="author-info">
+                                <strong>Jean Martin</strong>
+                                <span>Citoyen Actif</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Jean Martin</h3>
+                        <p>"Mon projet de jardin communautaire a été financé à 100% en seulement 2 mois. L'accompagnement et le suivi ont été exceptionnels tout au long du processus."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="testimonial-quote">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" fill="currentColor" opacity="0.2"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"La transparence des financements et le suivi d'impact en temps réel font de Futurix la meilleure plateforme pour les donateurs."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"></div>
+                            <div class="author-info">
+                                <strong>Sophie Laurent</strong>
+                                <span>Donatrice</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Sophie Laurent</h3>
+                        <p>"J'ai donné à plusieurs projets et je peux voir exactement où va mon argent. Les rapports d'impact sont détaillés et réguliers. C'est exactement ce que je cherchais."</p>
+                    </div>
+                </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Prêt à Créer un Impact ?</h2>
+            <p>Rejoignez notre communauté et transformez vos idées en projets concrets qui changent le monde.</p>
+            <a href="connect.html" class="btn btn-cta">
+                <span>Commencer Maintenant</span>
+                <div class="btn-shine"></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Futurix</h3>
+                <p>Transformons ensemble les idées en impact réel pour un avenir durable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+        <ul>
+                    <li><a href="index_okhra.html">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="projects.html">Projets</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+            <div class="footer-col">
+                <h4>Ressources</h4>
+        <ul>
+                    <li><a href="#">Guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+            <div class="footer-col">
+                <h4>Légal</h4>
+        <ul>
+                    <li><a href="#">Conditions</a></li>
+                    <li><a href="#">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Futurix. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Loader hide
+window.addEventListener('load', function() {
+    const loader = document.getElementById('loader');
+    setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 500);
+    }, 1500);
+});
+
+// Create particles
+function createParticles() {
+    const container = document.querySelector('.particles-container');
+    if (!container) return;
+    
+    const particleCount = 50;
+    
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        const size = Math.random() * 2 + 1;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+        container.appendChild(particle);
+    }
+}
+
+// Header scroll effect (removed - not needed with new header style)
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    createParticles();
+    initHeaderScroll();
+});
+</script>
+
+</body>
+</html>

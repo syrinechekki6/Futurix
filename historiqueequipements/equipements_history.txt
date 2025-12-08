@@ -1,0 +1,7 @@
+[2025-12-07 15:46:53] - Action: Modification - ID Equipement: 3 - Info: Materiel: khedmaaaaaa, Quantite: 6
+[2025-12-07 15:47:05] - Action: Ajout - ID Equipement: 6 - Info: Materiel: qqq
+[2025-12-07 15:47:09] - Action: Suppression - ID Equipement: 5
+[2025-12-08 00:41:08] - Action: Modification - ID Equipement: 6 - Info: Materiel: matériel informatique, Quantite: 10
+[2025-12-08 00:41:49] - Action: Modification - ID Equipement: 4 - Info: Materiel: équipements médicaux, Quantite: 5
+[2025-12-08 00:42:13] - Action: Modification - ID Equipement: 3 - Info: Materiel: équipements sportifs, Quantite: 15
+[2025-12-08 12:18:11] - Action: Ajout - ID Equipement: 7 - Info: Materiel: jouet 

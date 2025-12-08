@@ -1,0 +1,577 @@
+<?php
+require_once '../../controller/EquipementE.php';
+require_once '../../model/Equipement.php';
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+// Instancier le contrôleur Equipement
+$equipementE = new EquipementE();
+
+// Vérifier si le formulaire est soumis
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    if (
+        isset($_POST["materiel"]) &&
+        isset($_POST["description"]) &&
+        isset($_POST["quantite"])
+    ) {
+
+        // Créer un objet Equipement
+        $equipement = new Equipement(
+            0, // id_equipement auto-incrémenté
+            $_POST['materiel'],
+            $_POST['description'],
+            (int)$_POST['quantite']
+        );
+
+        // Ajouter en BD
+        if ($equipementE->addEquipement($equipement)) {
+            header('Location: listequipement.php');
+            exit();
+        } else {
+            echo "Erreur lors de l'ajout de l'équipement.";
+        }
+
+    } else {
+        echo "Tous les champs sont requis.";
+    }
+}
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Futurix - Dashboard</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="darkpan-1.0.0/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="darkpan-1.0.0/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="darkpan-1.0.0/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="darkpan-1.0.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="darkpan-1.0.0/css/style.css" rel="stylesheet">
+
+    <!-- Custom Styles to Override Cyan to Red -->
+    <style>
+        /* Override all primary colors from cyan to red */
+        :root {
+            --primary: #EB1616 !important;
+        }
+
+        /* Text colors */
+        .text-primary,
+        h3.text-primary,
+        h6.text-primary,
+        .text-info,
+        a,
+        a:hover,
+        a:focus,
+        a:visited {
+            color: #EB1616 !important;
+        }
+
+        /* Navbar brand */
+        .navbar-brand h3,
+        .navbar-brand h3 i,
+        .navbar-brand h2,
+        .navbar-brand h2 i {
+            color: #EB1616 !important;
+        }
+
+        /* Navigation links */
+        .sidebar .navbar .navbar-nav .nav-link:hover,
+        .sidebar .navbar .navbar-nav .nav-link.active {
+            color: #EB1616 !important;
+            border-color: #EB1616 !important;
+        }
+
+        .content .navbar .navbar-nav .nav-link:hover,
+        .content .navbar .navbar-nav .nav-link.active {
+            color: #EB1616 !important;
+        }
+
+        /* Icons */
+        .fa.text-primary,
+        i.text-primary,
+        .fa-3x.text-primary {
+            color: #EB1616 !important;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: #EB1616 !important;
+            border-color: #EB1616 !important;
+            color: #fff !important;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:active {
+            background-color: #c91414 !important;
+            border-color: #c91414 !important;
+            color: #fff !important;
+        }
+
+        /* Spinner */
+        .spinner-border.text-primary {
+            color: #EB1616 !important;
+            border-color: #EB1616 transparent #EB1616 transparent !important;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            background-color: #EB1616 !important;
+            border-color: #EB1616 !important;
+        }
+
+        .back-to-top:hover {
+            background-color: #c91414 !important;
+            border-color: #c91414 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid position-relative d-flex p-0">
+        <!-- Spinner Start -->
+        <div id="spinner"
+            class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <!-- Sidebar Start -->
+        <div class="sidebar pe-4 pb-3">
+            <nav class="navbar bg-secondary navbar-dark">
+                <a href="dashboard.html" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary"><i class="fa fa-hashtag me-2"></i>Futurix</h3>
+                </a>
+                <div class="navbar-nav w-100">
+                    <a href="dashboard.html" class="nav-item nav-link active"><i
+                            class="fa fa-tachometer-alt me-2"></i>Dashboard</a>
+                    <a href="listdonation.php" class="nav-item nav-link"><i class="fa fa-heart me-2"></i>Donations </a>
+
+
+
+
+
+                    <a href="listequipement.php" class="nav-item nav-link"><i
+                            class="fa fa-check-circle me-2"></i>Equipements</a>
+
+
+
+                    <a href="donations.html?status=pending" class="nav-item nav-link"><i
+                            class="fa fa-clock me-2"></i>Idées en attente</a>
+                    <a href="donations.html?status=rejected" class="nav-item nav-link"><i
+                            class="fa fa-times-circle me-2"></i>Idées rejetées</a>
+                    <a href="analytics.html" class="nav-item nav-link"><i class="fa fa-chart-bar me-2"></i>Analytics</a>
+                </div>
+            </nav>
+        </div>
+        <!-- Sidebar End -->
+
+
+        <!-- Content Start -->
+        <div class="content">
+            <!-- Navbar Start -->
+            <nav class="navbar navbar-expand bg-secondary navbar-dark sticky-top px-4 py-0">
+                <a href="dashboard.html" class="navbar-brand d-flex d-lg-none me-4">
+                    <h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
+                </a>
+                <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars"></i>
+                </a>
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control bg-dark border-0" type="search" placeholder="Rechercher...">
+                </form>
+                <div class="navbar-nav align-items-center ms-auto">
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-bell me-lg-2"></i>
+                            <span class="d-none d-lg-inline-flex">Notifications</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-secondary border-0 rounded-0 rounded-bottom m-0">
+                            <a href="#" class="dropdown-item">
+                                <h6 class="fw-normal mb-0">Nouveau don reçu</h6>
+                                <small>Il y a 15 minutes</small>
+                            </a>
+                            <hr class="dropdown-divider">
+                            <a href="#" class="dropdown-item text-center">Voir toutes les notifications</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <!-- Navbar End -->
+
+
+            <!-- Sale & Revenue Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-between p-4">
+                            <i class="fa fa-chart-line fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">Total Dons</p>
+                                <h6 class="mb-0" id="totalDonations">0</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-between p-4">
+                            <i class="fa fa-chart-bar fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">Montant Total</p>
+                                <h6 class="mb-0" id="totalAmount">€0</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-between p-4">
+                            <i class="fa fa-chart-area fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">Approuvés</p>
+                                <h6 class="mb-0" id="approvedCount">0</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-secondary rounded d-flex align-items-center justify-content-between p-4">
+                            <i class="fa fa-chart-pie fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">En Attente</p>
+                                <h6 class="mb-0" id="pendingCount">0</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Sale & Revenue End -->
+
+
+            
+
+
+
+
+
+
+
+            <body class="bg-dark text-white">
+
+<div class="container mt-5">
+    <div class="col-md-8 mx-auto">
+        <div class="card bg-secondary text-white shadow-lg">
+            <div class="card-header text-center bg-success text-white rounded-top">
+                <h4 class="mb-0">Ajouter un Équipement</h4>
+            </div>
+            <div class="card-body p-4">
+
+                <form id="equipementForm" method="POST">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Matériel *</label>
+                            <input type="text" name="materiel" id="materiel" class="form-control bg-dark text-white border-success" >
+                            <div class="text-danger small mt-1" id="error-materiel"></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-2">
+                        <div class="col-12">
+                            <label class="form-label">Description *</label>
+                            <textarea name="description" id="description" rows="3" class="form-control bg-dark text-white border-success" ></textarea>
+                            <div class="text-danger small mt-1" id="error-description"></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-2">
+                        <div class="col-12">
+                            <label class="form-label">Quantité *</label>
+                            <input type="number" name="quantite" id="quantite" class="form-control bg-dark text-white border-success" >
+                            <div class="text-danger small mt-1" id="error-quantite"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-success px-5 me-2 shadow-sm">Ajouter</button>
+                        <a href="listequipement.php" class="btn btn-light px-4 shadow-sm">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        border-color: #27ae60;
+        box-shadow: 0 0 6px rgba(39, 174, 96, 0.4);
+        background-color: #2c3e50 !important;
+        color: #fff !important;
+    }
+    .btn-success {
+        background-color: #27ae60;
+        border: 1px solid #1e8449;
+        color: #fff;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .btn-success:hover {
+        background-color: #1e8449;
+        border-color: #145a32;
+    }
+    .btn-light {
+        background-color: #f8f9fa;
+        color: #2c3e50;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+    .btn-light:hover {
+        background-color: #e2e6ea;
+    }
+</style>
+
+<script>
+document.getElementById('equipementForm').addEventListener('submit', function(e) {
+    let valid = true;
+
+    const materiel = document.getElementById('materiel').value.trim();
+    const description = document.getElementById('description').value.trim();
+    const quantite = document.getElementById('quantite').value.trim();
+
+    document.getElementById('error-materiel').innerText = '';
+    document.getElementById('error-description').innerText = '';
+    document.getElementById('error-quantite').innerText = '';
+
+    if (materiel.length < 3) {
+        document.getElementById('error-materiel').innerText = 'Le nom du matériel doit contenir au moins 3 caractères.';
+        valid = false;
+    }
+    if (description.length < 5) {
+        document.getElementById('error-description').innerText = 'La description doit contenir au moins 5 caractères.';
+        valid = false;
+    }
+    if (quantite === '' || isNaN(quantite) || parseInt(quantite) <= 0) {
+        document.getElementById('error-quantite').innerText = 'La quantité doit être un nombre supérieur à 0.';
+        valid = false;
+    }
+
+    if (!valid) e.preventDefault();
+});
+</script>
+
+</body>
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- Footer Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-secondary rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">Futurix</a>, Tous droits réservés.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer End -->
+        </div>
+        <!-- Content End -->
+
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="darkpan-1.0.0/lib/chart/chart.min.js"></script>
+    <script src="darkpan-1.0.0/lib/easing/easing.min.js"></script>
+    <script src="darkpan-1.0.0/lib/waypoints/waypoints.min.js"></script>
+    <script src="darkpan-1.0.0/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="darkpan-1.0.0/lib/tempusdominus/js/moment.min.js"></script>
+    <script src="darkpan-1.0.0/lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="darkpan-1.0.0/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="darkpan-1.0.0/js/main.js"></script>
+
+    <!-- Custom Dashboard Script -->
+    <script>
+        const API = '../../controller/donationController.php';
+
+        // Load dashboard statistics
+        async function loadDashboardStats() {
+            try {
+                const res = await fetch(`${API}?action=analytics_global`);
+                const data = await res.json();
+
+                document.getElementById('totalDonations').textContent = data.total_donations || 0;
+                document.getElementById('totalAmount').textContent = `€${Number(data.total_amount || 0).toFixed(2)}`;
+                document.getElementById('approvedCount').textContent = data.approved_count || 0;
+                document.getElementById('pendingCount').textContent = data.pending_count || 0;
+            } catch (e) {
+                console.error('Error loading dashboard stats:', e);
+            }
+        }
+
+        // Load recent donations
+        async function loadRecentDonations() {
+            try {
+                const res = await fetch(`${API}?action=list`);
+                const donations = await res.json();
+
+                const tbody = document.getElementById('recentDonationsTable');
+                tbody.innerHTML = '';
+
+                // Show only the 5 most recent donations
+                const recentDonations = donations.slice(0, 5);
+
+                if (recentDonations.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center">Aucun don trouvé</td></tr>';
+                    return;
+                }
+
+                recentDonations.forEach(don => {
+                    const row = document.createElement('tr');
+                    const statusBadge = don.statut === 'approved' ?
+                        '<span class="badge bg-success">Approuvé</span>' :
+                        '<span class="badge bg-warning">En attente</span>';
+
+                    row.innerHTML = `
+                        <td>${don.id}</td>
+                        <td>${don.date_don || 'N/A'}</td>
+                        <td>${don.nom || 'Anonyme'}</td>
+                        <td>€${Number(don.montant || 0).toFixed(2)}</td>
+                        <td>${don.type_don === 'argent' ? '💰 Argent' : '📦 Matériel'}</td>
+                        <td>${statusBadge}</td>
+                        <td><a class="btn btn-sm btn-primary" href="donations.html">Détail</a></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (e) {
+                console.error('Error loading recent donations:', e);
+                document.getElementById('recentDonationsTable').innerHTML =
+                    '<tr><td colspan="7" class="text-center text-danger">Erreur de chargement</td></tr>';
+            }
+        }
+
+        // Initialize charts with real data
+        async function loadCharts() {
+            try {
+                const res = await fetch(`${API}?action=list`);
+                const donations = await res.json();
+
+                // Group donations by month for the bar chart
+                const monthCounts = {};
+                const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+
+                donations.forEach(don => {
+                    if (don.date_don) {
+                        const date = new Date(don.date_don);
+                        const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                        monthCounts[monthKey] = (monthCounts[monthKey] || 0) + 1;
+                    }
+                });
+
+                // Get last 6 months or all available months
+                const sortedMonths = Object.keys(monthCounts).sort().slice(-6);
+                const monthLabels = sortedMonths.map(m => {
+                    const [year, month] = m.split('-');
+                    return `${monthNames[parseInt(month) - 1]} ${year}`;
+                });
+                const monthData = sortedMonths.map(m => monthCounts[m]);
+
+                // Bar chart - Donations per month
+                var ctx1 = $("#worldwide-sales").get(0).getContext("2d");
+                var myChart1 = new Chart(ctx1, {
+                    type: "bar",
+                    data: {
+                        labels: monthLabels.length > 0 ? monthLabels : ["Aucune donnée"],
+                        datasets: [{
+                            label: "Dons par mois",
+                            data: monthData.length > 0 ? monthData : [0],
+                            backgroundColor: "rgba(235, 22, 22, .7)"
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true
+                    }
+                });
+
+                // Doughnut chart - Donations by type
+                const moneyDonations = donations.filter(d => d.type_don === 'argent').length;
+                const materialDonations = donations.filter(d => d.type_don === 'materiel').length;
+
+                var ctx2 = $("#salse-revenue").get(0).getContext("2d");
+                var myChart2 = new Chart(ctx2, {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Argent", "Matériel"],
+                        datasets: [{
+                            data: [moneyDonations, materialDonations],
+                            backgroundColor: [
+                                "rgba(235, 22, 22, .7)",
+                                "rgba(235, 22, 22, .3)"
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            } catch (e) {
+                console.error('Error loading charts:', e);
+            }
+        }
+
+        // Load all data on page load
+        loadDashboardStats();
+        loadRecentDonations();
+        loadCharts();
+    </script>
+</body>
+
+</html>

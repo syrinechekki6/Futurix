@@ -1,38 +1,56 @@
-
 <?php
 
-class Donation{
-    private ?int $id_don;
-    private ?string $projet_id;
-    private string $type_monnaie;
-    private float $montant;
-    private ?string $nom; // Donor name/email
-    private int $date_don; // UNIX timestamp
+class Donation
+{
+    private ?int $id_donation = null;
+    private ?string $nom = null;
+    private ?float $montant = null;
+    private ?string $date_don = null;
+    private ?string $status = null;
+    private ?int $equipement = null;
 
-    public function __construct($id_don=null, $projet_id=null, $type_monnaie='EUR', $montant=0.0, $nom=null, $date_don=null){
-        $this->id_don = $id_don;
-        $this->projet_id = $projet_id;
-        $this->type_monnaie = $type_monnaie;
-        $this->montant = (float)$montant;
+    public function __construct($id_donation = null, $nom, $montant, $date_don, $status, $equipement)
+    {
+        $this->id_donation = $id_donation;
         $this->nom = $nom;
-        $this->date_don = $date_don ?? time();
+        $this->montant = (float)$montant;
+        $this->date_don = $date_don;
+        $this->status = $status;
+        $this->equipement = (int)$equipement;
     }
 
-    // Getters
-    public function getIdDon(){ return $this->id_don; }
-    public function getProjetId(){ return $this->projet_id; }
-    public function getTypeMonnaie(){ return $this->type_monnaie; }
-    public function getMontant(){ return $this->montant; }
-    public function getNom(){ return $this->nom; }
-    public function getDateDon(){ return $this->date_don; }
+    public function getIdDonation(): ?int
+    {
+        return $this->id_donation;
+    }
 
-    // Setters
-    public function setIdDon($id){ $this->id_don = $id; }
-    public function setProjetId($pid){ $this->projet_id = $pid; }
-    public function setTypeMonnaie($t){ $this->type_monnaie = $t; }
-    public function setMontant($m){ $this->montant = (float)$m; }
-    public function setNom($n){ $this->nom = $n; }
-    public function setDateDon($d){ $this->date_don = $d; }
+    public function getNom(): ?string
+    {
+        return $this->nom;
+    }
+
+    public function getMontant(): ?float
+    {
+        return $this->montant;
+    }
+
+    public function getDateDon(): ?string
+    {
+        return $this->date_don;
+    }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    public function getEquipement(): ?int
+    {
+        return $this->equipement;
+    }
+
+    public function setEquipement(?int $equipement): void
+    {
+        $this->equipement = $equipement;
+    }
 }
-
-?>

@@ -1,0 +1,283 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* BACKGROUND IMAGE */
+body,
+.backoffice,
+.frontoffice {
+  position: relative;
+  min-height: 100vh;
+  background: url('../assets/thumbnail_bg.jpg') center center / cover no-repeat fixed;
+  background-color: #0a1f18;
+}
+
+/* FUTURIX NAVIGATION BAR */
+.frontoffice .header,
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: linear-gradient(90deg, rgba(13, 31, 24, 0.95), rgba(20, 80, 55, 0.95));
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(0, 255, 160, 0.1);
+  backdrop-filter: blur(10px);
+  margin-bottom: 0;
+}
+
+.header .logo {
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.header nav ul {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  align-items: center;
+}
+
+.header nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: .25s;
+}
+
+.header nav ul li a:hover {
+  color: #00ffa0;
+  text-shadow: 0 0 5px rgba(0, 255, 160, 0.45);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* HERO SECTION */
+.frontoffice .hero {
+  text-align: center;
+  padding: 100px 20px;
+  margin-bottom: 40px;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frontoffice .overlay-box {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 40px 60px;
+  border-radius: 12px;
+  color: #fff;
+  max-width: 700px;
+  border: 1px solid rgba(0, 255, 160, 0.2);
+}
+
+.frontoffice .overlay-box h1 {
+  font-size: 2.5rem;
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+.frontoffice .overlay-box p {
+  font-size: 1.05rem;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.frontoffice .action-button-hero {
+  background: #00ffa0;
+  color: #000;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.frontoffice .action-button-hero:hover {
+  background: #fff;
+}
+
+/* FORM WRAPPER */
+.frontoffice .front-main {
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+.frontoffice .front-wrapper {
+  width: 92%;
+  max-width: 1100px;
+  padding: 28px 36px;
+  background: #000000;
+  border: 1px solid rgba(0, 255, 160, 0.3);
+  border-radius: 20px;
+}
+
+.frontoffice .front-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 22px;
+}
+
+/* BLACK CARDS WITH WHITE TEXT */
+.frontoffice .card {
+  background: #000000;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid rgba(0, 255, 160, 0.3);
+}
+
+/* WHITE TEXT */
+.frontoffice h1,
+.frontoffice h2,
+.frontoffice h3,
+.frontoffice h4,
+.frontoffice p,
+.frontoffice label,
+.frontoffice .field-help {
+  color: #ffffff;
+}
+
+.frontoffice .field-error {
+  color: #ff6b6b;
+}
+
+.frontoffice .donation-title {
+  display: inline-block;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #00c978, #00ffb3);
+  color: #002017;
+  font-weight: 700;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* DARK INPUT FIELDS WITH WHITE TEXT */
+.frontoffice input,
+.frontoffice select,
+.frontoffice textarea {
+  background: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid rgba(0, 255, 160, 0.4);
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.frontoffice input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* GREEN BUTTONS */
+.frontoffice button,
+.frontoffice button[type="submit"] {
+  background: linear-gradient(90deg, rgba(0, 255, 160, 0.9), rgba(0, 200, 120, 0.6));
+  color: #000000;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.frontoffice button:hover {
+  filter: brightness(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 880px) {
+  .frontoffice .front-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    padding: 15px 20px;
+  }
+
+  .header nav ul {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+}
+
+/* BACKOFFICE SECTIONS */
+.backoffice {
+  padding: 20px 28px;
+}
+
+.backoffice main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.backoffice main>section>div,
+.backoffice main>section:last-of-type,
+.backoffice main>section:nth-of-type(2) {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+  padding: 24px 32px;
+  color: #002017;
+}
+
+.backoffice header h1 {
+  font-size: 24px;
+  margin: 0 0 6px 0;
+  color: #ffffff;
+}
+
+.backoffice header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.backoffice input,
+.backoffice select,
+.backoffice textarea {
+  background: #f6fff9;
+  color: #002017;
+  border: 2px solid #00c978;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.backoffice button {
+  background: linear-gradient(90deg, rgba(0, 255, 160, 0.95), rgba(0, 200, 120, 0.8));
+  color: #002017;
+  border: 2px solid #00c978;
+  cursor: pointer;
+}
+
+.backoffice table {
+  background: transparent;
+}
+
+.backoffice #donationsTable th,
+.backoffice #donationsTable td {
+  border: 1px solid #cfe9d9;
+  padding: 8px;
+  color: #ffffff;
+}
+
+.backoffice #donationsTable thead tr {
+  background: rgba(0, 255, 160, 0.12);
+}

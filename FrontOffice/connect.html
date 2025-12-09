@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Futurix — Connexion</title>
+<link rel="stylesheet" href="music-player.css">
+<link rel="stylesheet" href="fullscreen-button.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <style>
 /* ==== Reset ==== */
 html, body {
@@ -50,6 +53,15 @@ body {
 .header nav ul li a:hover { color: #00ff7f; }
 .header nav ul li a.active { color: #00ff7f; font-weight: bold; }
 
+:root {
+    --green: #00ff7f;
+    --green-light: #2fffa5;
+    --green-dark: #00cc66;
+    --green-darker: #138f5d;
+    --green-glow: rgba(0, 255, 127, 0.4);
+    --green-shadow: rgba(0, 255, 127, 0.2);
+}
+
 /* ==== Loader ==== */
 #loader {
   position: fixed;
@@ -82,14 +94,14 @@ body {
 .loader-ring::before {
   top: 0; left: 0; right: 0; bottom: 0;
   border: 3px solid transparent;
-  border-top-color: #00ff7f;
+  border-top-color: var(--green);
   animation: spin 1.2s linear infinite;
 }
 
 .loader-ring::after {
   top: 15px; left: 15px; right: 15px; bottom: 15px;
   border: 3px solid transparent;
-  border-top-color: #138f5d;
+  border-top-color: var(--green-darker);
   animation: spin 1.8s linear infinite reverse;
 }
 
@@ -100,7 +112,7 @@ body {
   transform: translate(-50%, -50%);
   font-size: 1.8rem;
   font-weight: 800;
-  color: #00ff7f;
+  color: var(--green);
   text-shadow: 0 0 30px rgba(0,255,127,0.6);
 }
 
@@ -111,7 +123,7 @@ body {
 .loader-text {
   margin-top: 30px;
   font-size: 1rem;
-  color: #00ff7f;
+  color: var(--green);
   font-weight: 500;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -160,6 +172,9 @@ body {
 </head>
 <body>
 
+<!-- Charger le script de musique IMMÉDIATEMENT pour qu'il fonctionne pendant le loading -->
+<script src="music-player.js"></script>
+
 <!-- ==== Loader ==== -->
 <div id="loader">
   <div class="loader-ring">
@@ -170,14 +185,14 @@ body {
 
 <!-- ==== Header ==== -->
 <div class="header">
-  <a href="index_okhra.html" class="logo">Futurix</a>
+  <a href="index.html" class="logo">Futurix</a>
   <nav>
     <ul>
-      <li><a href="index_okhra.html">Accueil</a></li>
+      <li><a href="index.html">Accueil</a></li>
       <li><a href="about.html">À propos</a></li>
       <li><a href="projects.html">Projets</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a href="connect.html" class="active">Connecte</a></li>
+      <li><a href="../../index.php?controller=Auth&action=showLogin" class="active">Connecte</a></li>
     </ul>
   </nav>
 </div>
@@ -185,7 +200,8 @@ body {
 <!-- ==== Content ==== -->
 <div class="content">
   <h1>Page de Connexion</h1>
-  <p>Cette page sera bientôt disponible</p>
+  <p>Vous allez être redirigé vers la page de connexion</p>
+  <p><a href="../../index.php?controller=Auth&action=showLogin" style="color: #00ff7f; text-decoration: underline;">Cliquez ici si la redirection ne fonctionne pas</a></p>
 </div>
 
 <!-- ==== Footer ==== -->
@@ -194,15 +210,28 @@ body {
 </footer>
 
 <script>
+// Le lecteur de musique s'initialise automatiquement dans music-player.js (chargé au début du body)
+// Il fonctionne même pendant le loading car il s'initialise immédiatement
+
+// Redirection automatique vers le système de connexion (avec vérification pour éviter les boucles)
+if (window.location.pathname.indexOf('connect.html') !== -1) {
+  setTimeout(function() {
+    window.location.href = '../../index.php?controller=Auth&action=showLogin';
+  }, 1000);
+}
+
+// Cacher le loader après le chargement
 window.addEventListener('load', function() {
   const loader = document.getElementById('loader');
-  setTimeout(() => {
-    loader.style.opacity = '0';
-    setTimeout(() => loader.style.display = 'none', 500);
-  }, 1500);
+  if (loader) {
+    setTimeout(() => {
+      loader.style.opacity = '0';
+      setTimeout(() => loader.style.display = 'none', 500);
+    }, 1500);
+  }
 });
 </script>
-
+<script src="fullscreen-button.js"></script>
 </body>
 </html>
 

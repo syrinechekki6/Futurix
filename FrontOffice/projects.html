@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futurix — Projets</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="music-player.css">
+<link rel="stylesheet" href="fullscreen-button.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #00ff7f;
+    --green-light: #2fffa5;
+    --green-dark: #00cc66;
+    --green-darker: #138f5d;
+    --green-glow: rgba(0, 255, 127, 0.4);
+    --green-shadow: rgba(0, 255, 127, 0.2);
+    --black: #000000;
+    --black-900: #0a0a0a;
+    --black-800: #111111;
+    --black-700: #1a1a1a;
+    --text: #e8e8e8;
+    --text-light: #b0b0b0;
+    --border: rgba(0, 255, 127, 0.1);
+    --border-green: rgba(0, 255, 127, 0.3);
+    --shadow-green: rgba(0, 255, 127, 0.3);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--black);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: radial-gradient(ellipse at top, #1a1a1a 0%, #000000 50%, #000000 100%);
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: float-orb 20s infinite ease-in-out;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+    animation-duration: 25s;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--green-dark) 0%, transparent 70%);
+    bottom: -150px;
+    right: -150px;
+    animation-duration: 30s;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--green-light) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 35s;
+    animation-delay: -10s;
+}
+
+@keyframes float-orb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -50px) scale(1.1); }
+    66% { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+.grid-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 127, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 127, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-move 20s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes grid-move {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.particles-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--green-glow);
+    animation: particle-float 15s infinite ease-in-out;
+}
+
+@keyframes particle-float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0f0d 0%, #1a2520 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+    transition: opacity 0.5s;
+}
+
+.loader-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.loader-ring::before,
+.loader-ring::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+}
+
+.loader-ring::before {
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 3px solid transparent;
+    border-top-color: var(--green);
+    animation: spin 1.2s linear infinite;
+}
+
+.loader-ring::after {
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 3px solid transparent;
+    border-top-color: var(--green-darker);
+    animation: spin 1.8s linear infinite reverse;
+}
+
+.loader-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--green);
+    text-shadow: 0 0 30px rgba(0,255,127,0.6);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loader-text {
+    margin-top: 30px;
+    font-size: 1rem;
+    color: var(--green);
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: linear-gradient(90deg, rgba(13,31,24,0.8), rgba(15,95,55,0.8));
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .logo { 
+    font-size: 1.8rem; 
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+}
+
+.header nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.header nav ul li { margin-left: 30px; }
+.header nav ul li a { color: #fff; text-decoration: none; transition: color 0.3s; }
+.header nav ul li a:hover { color: #00ff7f; }
+.header nav ul li a.active { color: #00ff7f; font-weight: bold; }
+
+.page-header {
+    text-align: center;
+    padding: 140px 50px 60px;
+    position: relative;
+    z-index: 10;
+}
+
+.page-header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text) 0%, var(--green) 50%, var(--green-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 20px 0;
+}
+
+.page-header p {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0 50px 50px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 10;
+}
+
+.filter-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--border-green);
+    background: rgba(17, 17, 17, 0.6);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    border-radius: 2rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #0a0f0d;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--shadow-green);
+}
+
+.projects-section {
+    padding: 0 50px 80px;
+    position: relative;
+    z-index: 10;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.project-card {
+    perspective: 1000px;
+    height: 500px;
+    cursor: pointer;
+}
+
+.project-card .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.project-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.project-card .card-front,
+.project-card .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: rgba(17, 17, 17, 0.6);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.project-card .card-front {
+    background: rgba(17, 17, 17, 0.6);
+}
+
+.project-card .project-card .card-back {
+    background: rgba(17, 17, 17, 0.8);
+    transform: rotateY(180deg);
+    border-color: var(--border-green);
+    box-shadow: 0 20px 60px var(--shadow-green);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.project-card .card-back h3 {
+    color: var(--green);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.project-card .card-back p {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.project-image {
+    height: 180px;
+    background: linear-gradient(135deg, rgba(0, 255, 127, 0.2), rgba(0, 204, 102, 0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+.project-content {
+    padding: 2rem;
+}
+
+.project-category {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: rgba(0, 255, 127, 0.15);
+    color: var(--green);
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.project-content h3 {
+    color: var(--text);
+    font-size: 1.3rem;
+    margin: 0 0 0.75rem 0;
+    font-weight: 700;
+}
+
+.project-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem 0;
+}
+
+.project-progress {
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    height: 8px;
+    background: rgba(0, 255, 127, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    border-radius: 4px;
+    transition: width 0.5s;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.progress-info span:first-child {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.project-stats {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.btn-view {
+    padding: 0.6rem 1.5rem;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #0a0f0d;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.btn-view:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-green);
+}
+
+.footer {
+    background: var(--black-900);
+    color: var(--text);
+    padding: 4rem 0 2rem;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-col h3 {
+    color: var(--green);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.footer-col h4 {
+    color: var(--green);
+    margin-bottom: 1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-col a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.footer-col a:hover {
+    color: var(--green);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+}
+
+@media (max-width: 1024px) {
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .header { flex-direction: column; padding: 15px 20px; }
+    .header nav ul { flex-direction: column; gap: 10px; margin-top: 10px; }
+    .page-header { padding: 100px 20px 40px; }
+    .page-header h1 { font-size: 2.5rem; }
+    .filters { padding: 0 20px 30px; }
+    .projects-section { padding: 0 20px 50px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .footer { padding: 3rem 20px 2rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="particles-container"></div>
+    <div class="grid-pattern"></div>
+</div>
+
+<!-- Loader -->
+<div id="loader">
+    <div class="loader-ring">
+        <span class="loader-logo">F</span>
+    </div>
+    <div class="loader-text">Chargement</div>
+</div>
+
+<!-- Header -->
+<div class="header">
+    <a href="index.html" class="logo">Futurix</a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="about.html">À propos</a></li>
+            <li><a href="projects.html" class="active">Projets</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.php">Connecte</a></li>
+        </ul>
+    </nav>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+    <h1>Nos Projets</h1>
+    <p>Découvrez les projets innovants soutenus par notre communauté</p>
+</div>
+
+<!-- Filters -->
+<div class="filters">
+    <button class="filter-btn active">Tous</button>
+    <button class="filter-btn">Environnement</button>
+    <button class="filter-btn">Éducation</button>
+    <button class="filter-btn">Santé</button>
+    <button class="filter-btn">Technologie</button>
+</div>
+
+<!-- Projects Section -->
+<section class="projects-section">
+    <div class="container">
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image">🌳</div>
+                        <div class="project-content">
+                            <span class="project-category">Environnement</span>
+                            <h3>Forêt Urbaine Paris</h3>
+                            <p>Plantation de 10,000 arbres dans les zones urbaines</p>
+                            <div class="project-progress">
+                                <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+                                <div class="progress-info"><span>75,000€</span><span>sur 100,000€</span></div>
+                            </div>
+                            <div class="project-footer">
+                                <div class="project-stats"><span>👥 234</span><span>⏱️ 45j</span></div>
+                                <a href="#" class="btn-view">Voir</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Forêt Urbaine Paris</h3>
+                        <p>Ce projet ambitieux vise à planter 10,000 arbres dans les zones urbaines de Paris pour améliorer la qualité de l'air, réduire les îlots de chaleur et créer des espaces verts accessibles à tous.</p>
+                        <p><strong>Impact attendu:</strong> Réduction de 15% de la pollution atmosphérique, création de 50 nouveaux espaces verts, amélioration de la biodiversité urbaine.</p>
+                        <a href="#" class="btn-view">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image">📚</div>
+                        <div class="project-content">
+                            <span class="project-category">Éducation</span>
+                            <h3>Bibliothèque Mobile</h3>
+                            <p>Un bus bibliothèque pour les zones rurales</p>
+                            <div class="project-progress">
+                                <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+                                <div class="progress-info"><span>45,000€</span><span>sur 50,000€</span></div>
+                            </div>
+                            <div class="project-footer">
+                                <div class="project-stats"><span>👥 189</span><span>⏱️ 12j</span></div>
+                                <a href="#" class="btn-view">Voir</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Bibliothèque Mobile</h3>
+                        <p>Un bus transformé en bibliothèque itinérante pour apporter l'accès à la lecture dans les zones rurales isolées.</p>
+                        <p><strong>Impact attendu:</strong> Accès à la culture pour 500+ enfants, création de 20 points de lecture, formation de 30 bénévoles.</p>
+                        <a href="#" class="btn-view">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image">💊</div>
+                        <div class="project-content">
+                            <span class="project-category">Santé</span>
+                            <h3>Clinique Mobile</h3>
+                            <p>Soins médicaux pour les communautés isolées</p>
+                            <div class="project-progress">
+                                <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+                                <div class="progress-info"><span>120,000€</span><span>sur 200,000€</span></div>
+                            </div>
+                            <div class="project-footer">
+                                <div class="project-stats"><span>👥 456</span><span>⏱️ 60j</span></div>
+                                <a href="#" class="btn-view">Voir</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Clinique Mobile</h3>
+                        <p>Une unité médicale mobile pour apporter des soins de santé primaires aux communautés isolées et défavorisées.</p>
+                        <p><strong>Impact attendu:</strong> Soins pour 1000+ personnes, dépistages gratuits, formation de 50 agents de santé communautaires.</p>
+                        <a href="#" class="btn-view">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image">💻</div>
+                        <div class="project-content">
+                            <span class="project-category">Technologie</span>
+                            <h3>Code pour Tous</h3>
+                            <p>Formation gratuite au codage pour les jeunes</p>
+                            <div class="project-progress">
+                                <div class="progress-bar"><div class="progress-fill" style="width: 45%"></div></div>
+                                <div class="progress-info"><span>22,500€</span><span>sur 50,000€</span></div>
+                            </div>
+                            <div class="project-footer">
+                                <div class="project-stats"><span>👥 167</span><span>⏱️ 90j</span></div>
+                                <a href="#" class="btn-view">Voir</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Code pour Tous</h3>
+                        <p>Programme de formation gratuit au codage pour les jeunes de 12 à 25 ans, avec un focus sur l'inclusion des jeunes défavorisés.</p>
+                        <p><strong>Impact attendu:</strong> Formation de 200 jeunes, création de 50 projets numériques, insertion professionnelle de 30% des participants.</p>
+                        <a href="#" class="btn-view">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image">🌊</div>
+                        <div class="project-content">
+                            <span class="project-category">Environnement</span>
+                            <h3>Océans Propres</h3>
+                            <p>Nettoyage des plages et sensibilisation</p>
+                            <div class="project-progress">
+                                <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+                                <div class="progress-info"><span>25,500€</span><span>sur 30,000€</span></div>
+                            </div>
+                            <div class="project-footer">
+                                <div class="project-stats"><span>👥 312</span><span>⏱️ 20j</span></div>
+                                <a href="#" class="btn-view">Voir</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Océans Propres</h3>
+                        <p>Initiative de nettoyage des plages et de sensibilisation à la protection des océans, avec des actions mensuelles et des programmes éducatifs.</p>
+                        <p><strong>Impact attendu:</strong> Nettoyage de 20 plages, collecte de 5 tonnes de déchets, sensibilisation de 1000+ personnes.</p>
+                        <a href="#" class="btn-view">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="project-image">🎨</div>
+                        <div class="project-content">
+                            <span class="project-category">Éducation</span>
+                            <h3>Art pour Enfants</h3>
+                            <p>Ateliers artistiques gratuits pour enfants</p>
+                            <div class="project-progress">
+                                <div class="progress-bar"><div class="progress-fill" style="width: 55%"></div></div>
+                                <div class="progress-info"><span>11,000€</span><span>sur 20,000€</span></div>
+                            </div>
+                            <div class="project-footer">
+                                <div class="project-stats"><span>👥 98</span><span>⏱️ 55j</span></div>
+                                <a href="#" class="btn-view">Voir</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <h3>Art pour Enfants</h3>
+                        <p>Ateliers artistiques gratuits pour enfants de 6 à 12 ans, favorisant l'expression créative et le développement personnel.</p>
+                        <p><strong>Impact attendu:</strong> Participation de 150 enfants, organisation de 30 ateliers, exposition finale des créations.</p>
+                        <a href="#" class="btn-view">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Futurix</h3>
+                <p>Transformons ensemble les idées en impact réel</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="projects.html">Projets</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ressources</h4>
+                <ul>
+                    <li><a href="#">Guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Légal</h4>
+                <ul>
+                    <li><a href="#">Conditions</a></li>
+                    <li><a href="#">Confidentialité</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Futurix. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="music-player.js"></script>
+<script>
+window.addEventListener('load', function() {
+    const loader = document.getElementById('loader');
+    setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 500);
+    }, 1500);
+});
+
+function createParticles() {
+    const container = document.querySelector('.particles-container');
+    if (!container) return;
+    const particleCount = 50;
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        const size = Math.random() * 2 + 1;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+        container.appendChild(particle);
+    }
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    createParticles();
+});
+</script>
+
+<script src="fullscreen-button.js"></script>
+</body>
+</html>

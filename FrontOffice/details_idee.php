@@ -66,6 +66,15 @@ body {
     min-height:100vh;
 }
 
+:root {
+    --green: #00ff7f;
+    --green-light: #2fffa5;
+    --green-dark: #00cc66;
+    --green-darker: #138f5d;
+    --green-glow: rgba(0, 255, 127, 0.4);
+    --green-shadow: rgba(0, 255, 127, 0.2);
+}
+
 /* Loader */
 #loader {
   position: fixed;
@@ -98,14 +107,14 @@ body {
 .loader-ring::before {
   top: 0; left: 0; right: 0; bottom: 0;
   border: 3px solid transparent;
-  border-top-color: #00ff7f;
+  border-top-color: var(--green);
   animation: spin 1.2s linear infinite;
 }
 
 .loader-ring::after {
   top: 15px; left: 15px; right: 15px; bottom: 15px;
   border: 3px solid transparent;
-  border-top-color: #138f5d;
+  border-top-color: var(--green-darker);
   animation: spin 1.8s linear infinite reverse;
 }
 
@@ -116,7 +125,7 @@ body {
   transform: translate(-50%, -50%);
   font-size: 1.8rem;
   font-weight: 800;
-  color: #00ff7f;
+  color: var(--green);
   text-shadow: 0 0 30px rgba(0,255,127,0.6);
 }
 
@@ -125,7 +134,7 @@ body {
 .loader-text {
   margin-top: 30px;
   font-size: 1rem;
-  color: #00ff7f;
+  color: var(--green);
   font-weight: 500;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -262,6 +271,7 @@ a:hover {
 }
 
 </style>
+<link rel="stylesheet" href="music-player.css">
 </head>
 <body>
 
@@ -278,11 +288,11 @@ a:hover {
   <div class="logo">Futurix</div>
   <nav>
     <ul>
-      <li><a href="index_okhra.html">Accueil</a></li>
+      <li><a href="index.html">Accueil</a></li>
       <li><a href="about.html">À propos</a></li>
       <li><a href="projects.html">Projets</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a href="connect.html">Connecter</a></li>
+      <li><a href="login.php">Connecter</a></li>
     </ul>
   </nav>
 </div>
@@ -337,6 +347,5 @@ window.addEventListener('load', function(){
     setTimeout(()=>{ loader.style.opacity='0'; setTimeout(()=>loader.style.display='none',300); }, 1000);
 });
 </script>
-
 </body>
 </html>

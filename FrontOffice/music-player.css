@@ -1,0 +1,321 @@
+/**
+ * Music Player Styles
+ * Floating music player component with modern design
+ */
+
+#music-player-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+    font-family: 'Inter', sans-serif;
+}
+
+#music-player {
+    background: linear-gradient(135deg, rgba(13, 31, 24, 0.95), rgba(15, 95, 55, 0.95));
+    border: 2px solid rgba(0, 255, 127, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    min-width: 280px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 127, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    animation: slideInUp 0.5s ease;
+    display: none; /* Par défaut caché, seul le bouton est visible */
+}
+
+#music-player.collapsed {
+    display: none;
+}
+
+#music-player:not(.collapsed) {
+    display: block;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.music-player-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 255, 127, 0.2);
+}
+
+.music-icon {
+    font-size: 1.5rem;
+}
+
+.music-title {
+    flex: 1;
+    color: #00ff7f;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.music-btn {
+    background: rgba(0, 255, 127, 0.2);
+    border: 1px solid rgba(0, 255, 127, 0.4);
+    color: #00ff7f;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1.2rem;
+}
+
+.music-btn:hover {
+    background: rgba(0, 255, 127, 0.3);
+    border-color: #00ff7f;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 127, 0.4);
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+.music-player-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.track-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.track-selector label {
+    color: #e8e8e8;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.track-selector select {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 255, 127, 0.3);
+    border-radius: 8px;
+    padding: 10px;
+    color: #e8e8e8;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.track-selector select:hover {
+    border-color: #00ff7f;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.track-selector select:focus {
+    border-color: #00ff7f;
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.3);
+}
+
+.volume-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.volume-control label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e8e8e8;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.volume-icon {
+    font-size: 1.2rem;
+}
+
+.volume-icon-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: transform 0.2s;
+    line-height: 1;
+}
+
+.volume-icon-btn:hover {
+    transform: scale(1.2);
+}
+
+.volume-icon-btn:active {
+    transform: scale(0.9);
+}
+
+#volume-value {
+    color: #00ff7f;
+    font-weight: 600;
+    min-width: 45px;
+}
+
+#volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #00ff7f;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.5);
+}
+
+#volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(0, 255, 127, 0.8);
+}
+
+#volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #00ff7f;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.5);
+}
+
+#volume-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba(0, 255, 127, 0.8);
+}
+
+.music-player-footer {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 255, 127, 0.2);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.music-btn-small {
+    background: rgba(0, 255, 127, 0.1);
+    border: 1px solid rgba(0, 255, 127, 0.3);
+    color: #00ff7f;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.music-btn-small:hover {
+    background: rgba(0, 255, 127, 0.2);
+    border-color: #00ff7f;
+    transform: scale(1.1);
+}
+
+.music-toggle-button {
+    display: flex; /* Toujours visible par défaut */
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(13, 31, 24, 0.95), rgba(15, 95, 55, 0.95));
+    border: 2px solid rgba(0, 255, 127, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 255, 127, 0.3);
+    transition: all 0.3s;
+    z-index: 10000;
+    animation: pulse 2s infinite;
+}
+
+.music-toggle-button:hover {
+    transform: scale(1.1);
+    border-color: #00ff7f;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 255, 127, 0.5);
+}
+
+.music-icon-small {
+    font-size: 1.8rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 255, 127, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 255, 127, 0.6);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #music-player-container {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+    }
+    
+    #music-player {
+        min-width: auto;
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+    
+    .music-toggle-button {
+        bottom: 10px;
+        right: 10px;
+        width: 50px;
+        height: 50px;
+    }
+    
+    .music-icon-small {
+        font-size: 1.5rem;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    #music-player {
+        background: linear-gradient(135deg, rgba(10, 15, 13, 0.98), rgba(13, 31, 24, 0.98));
+    }
+}
+

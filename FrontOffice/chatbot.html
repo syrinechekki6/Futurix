@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futurix - Assistant IA Intelligent</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="music-player.css">
+    <link rel="stylesheet" href="fullscreen-button.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-ring">
+    <span class="loader-logo">F</span>
+  </div>
+  <div class="loader-text">Chargement</div>
+</div>
+
+<div class="header">
+  <div class="logo"><span>Futurix</span> AI Assistant</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="about.html">À propos</a></li>
+      <li><a href="projects.html">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="main-container">
+  <div class="chat-box">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="ai-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h2>Futurix AI Assistant</h2>
+          <div class="status"><span class="status-dot"></span> En ligne</div>
+        </div>
+      </div>
+      <div class="header-btns">
+        <button class="clear-btn" onclick="clearChat()">🗑️</button>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="welcome-text" id="welcomeText">
+        <p>💬 Écrivez votre message ci-dessous pour commencer la conversation...</p>
+      </div>
+      <div class="typing" id="typing"><span class="typing-text">Réflexion</span><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="input-area">
+      <textarea id="userInput" placeholder="Écrivez votre message..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="send()">Envoyer ➤</button>
+    </div>
+    
+    <!-- Badge Chatbot -->
+    <div class="chatbot-badge">
+      <div class="badge-content">
+        <span class="badge-icon">🤖</span>
+        <div class="badge-text">
+          <div class="badge-title">Assistant IA Futurix</div>
+          <div class="badge-subtitle">Chatbot intelligent multilingue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="music-player.js"></script>
+<script src="fullscreen-button.js"></script>
+</body>
+</html>

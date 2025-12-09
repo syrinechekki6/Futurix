@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Futurix — Accueil</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="music-player.css">
+<link rel="stylesheet" href="fullscreen-button.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <style>
 /* Reset & Base */
 * {
@@ -892,7 +895,7 @@
       <li><a href="about.html">À propos</a></li>
       <li><a href="projects.html">Projets</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a href="connect.html">Connecte</a></li>
+      <li><a href="../../index.php?controller=Auth&action=showLogin">Connecte</a></li>
     </ul>
   </nav>
   </div>
@@ -1103,7 +1106,7 @@
         <div class="cta-content">
             <h2>Prêt à Créer un Impact ?</h2>
             <p>Rejoignez notre communauté et transformez vos idées en projets concrets qui changent le monde.</p>
-            <a href="connect.html" class="btn btn-cta">
+            <a href="../../index.php?controller=Auth&action=showLogin" class="btn btn-cta">
                 <span>Commencer Maintenant</span>
                 <div class="btn-shine"></div>
             </a>
@@ -1189,6 +1192,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initHeaderScroll();
 });
 </script>
-
+<script src="music-player.js"></script>
+<script src="fullscreen-button.js"></script>
 </body>
 </html>

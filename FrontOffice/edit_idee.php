@@ -142,6 +142,15 @@ body {
 .header nav ul li a { color:#fff; text-decoration:none; }
 .header nav ul li a:hover { color: rgba(15,95,55,0.8); }
 
+:root {
+    --green: #00ff7f;
+    --green-light: #2fffa5;
+    --green-dark: #00cc66;
+    --green-darker: #138f5d;
+    --green-glow: rgba(0, 255, 127, 0.4);
+    --green-shadow: rgba(0, 255, 127, 0.2);
+}
+
 /* Loader */
 #loader {
   position: fixed;
@@ -174,14 +183,14 @@ body {
 .loader-ring::before {
   top: 0; left: 0; right: 0; bottom: 0;
   border: 3px solid transparent;
-  border-top-color: #00ff7f;
+  border-top-color: var(--green);
   animation: spin 1.2s linear infinite;
 }
 
 .loader-ring::after {
   top: 15px; left: 15px; right: 15px; bottom: 15px;
   border: 3px solid transparent;
-  border-top-color: #138f5d;
+  border-top-color: var(--green-darker);
   animation: spin 1.8s linear infinite reverse;
 }
 
@@ -192,7 +201,7 @@ body {
   transform: translate(-50%, -50%);
   font-size: 1.8rem;
   font-weight: 800;
-  color: #00ff7f;
+  color: var(--green);
   text-shadow: 0 0 30px rgba(0,255,127,0.6);
 }
 
@@ -201,7 +210,7 @@ body {
 .loader-text {
   margin-top: 30px;
   font-size: 1rem;
-  color: #00ff7f;
+  color: var(--green);
   font-weight: 500;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -294,8 +303,12 @@ button {
   cursor:pointer;
 }
 </style>
+<link rel="stylesheet" href="music-player.css">
 </head>
 <body>
+
+<!-- Charger le script de musique IMMÉDIATEMENT pour qu'il fonctionne pendant le loading -->
+<script src="music-player.js"></script>
 
 <!-- Loader -->
 <div id="loader">
@@ -310,11 +323,11 @@ button {
   <div class="logo">Futurix</div>
   <nav>
     <ul>
-      <li><a href="index_okhra.html">Accueil</a></li>
+      <li><a href="index.html">Accueil</a></li>
       <li><a href="about.html">À propos</a></li>
       <li><a href="projects.html">Projets</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a href="connect.html">Connecter</a></li>
+      <li><a href="login.php">Connecter</a></li>
     </ul>
   </nav>
 </div>
@@ -325,22 +338,23 @@ button {
   <form id="ideeForm" method="POST" action="edit_idee.php?id=<?= $id ?>">
     <input type="hidden" name="id" value="<?= $id ?>">
     <label for="title">Titre :</label>
-    <input type="text" id="title" name="titre" value="<?= htmlspecialchars($idee['titre']) ?>" required>
+    <input type="text" id="title" name="titre" value="<?= htmlspecialchars($idee['titre'] ?? '') ?>" required>
 
     <label for="description">Description :</label>
-    <textarea id="description" name="description" rows="5" required><?= htmlspecialchars($idee['description']) ?></textarea>
+    <textarea id="description" name="description" rows="5" required><?= htmlspecialchars($idee['description'] ?? '') ?></textarea>
 
     <label for="category">Catégorie :</label>
     <select id="category" name="category" required>
       <option value="">--Sélectionnez--</option>
       <?php
       $categories = ['Technologie','Environnement','Éducation','Santé','Humaine','Autre'];
+      $currentCategorie = $idee['categorie'] ?? '';
       foreach($categories as $cat){
           $selected = '';
           if($cat === 'Autre'){
-            $selected = !in_array($idee['categorie'], ['Technologie','Environnement','Éducation','Santé','Humaine']) ? 'selected' : '';
+            $selected = !in_array($currentCategorie, ['Technologie','Environnement','Éducation','Santé','Humaine']) ? 'selected' : '';
           } else {
-            $selected = $idee['categorie'] === $cat ? 'selected' : '';
+            $selected = $currentCategorie === $cat ? 'selected' : '';
           }
           echo "<option value='$cat' $selected>$cat</option>";
       }
@@ -357,18 +371,19 @@ button {
       <option value="">--Sélectionnez--</option>
       <?php
       $impacts = ['Faible','Moyen','Élevé'];
+      $currentImpact = $idee['impact'] ?? '';
       foreach($impacts as $imp){
-        $sel = $idee['impact']===$imp?'selected':'';
+        $sel = $currentImpact === $imp ? 'selected' : '';
         echo "<option value='$imp' $sel>$imp</option>";
       }
       ?>
     </select>
 
     <label for="importance">Pourquoi cette idée est importante :</label>
-    <textarea id="importance" name="importance" rows="4" required><?= htmlspecialchars($idee['importance']) ?></textarea>
+    <textarea id="importance" name="importance" rows="4" required><?= htmlspecialchars($idee['importance'] ?? '') ?></textarea>
 
     <label for="priority">Niveau de priorité :</label>
-    <input type="range" id="priority" name="priority" min="0" max="100" value="<?= $idee['niveau_priorite'] ?>" step="25">
+    <input type="range" id="priority" name="priority" min="0" max="100" value="<?= $idee['niveau_priorite'] ?? 50 ?>" step="25">
 
     <div style="text-align:center; margin-top:12px;">
       <button type="submit">Enregistrer les modifications</button>

@@ -1,3 +1,11 @@
+<?php
+// Démarrer la session pour vérifier si l'utilisateur est connecté
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$loggedInUsername = $_SESSION['username'] ?? null;
+$isLoggedIn = !empty($loggedInUsername);
+?>
 <!-- Version fusionnée avec le loader du premier fichier, sans modifier le reste du code -->
 <!DOCTYPE html>
 <html lang="fr">
@@ -5,6 +13,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Futurix idée form</title>
+<link rel="stylesheet" href="music-player.css">
+<link rel="stylesheet" href="fullscreen-button.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <style>
 /* ==== Reset ==== */
 html, body {
@@ -16,6 +27,7 @@ html, body {
 
 /* ==== Background ==== */
 body {
+  background-color: #0a0f0d; /* Couleur de fond par défaut */
   background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('bg.jpeg');
   background-size: cover;
   background-position: center;
@@ -97,19 +109,79 @@ body {
 
 /* ==== Header ==== */
 .header {
-  display:flex;
-  justify-content: space-between;
-  align-items:center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   padding: 20px 50px;
   background: linear-gradient(90deg, rgba(13,31,24,0.8), rgba(15,95,55,0.8));
-  color:#fff;
+  color: #fff;
+  position: sticky;
+  top: 0;
   z-index: 100;
 }
-.header .logo { font-size: 1.8rem; font-weight:bold; }
-.header nav ul { display:flex; list-style:none; }
-.header nav ul li { margin-left:30px; }
-.header nav ul li a { color:#fff; text-decoration:none; }
-.header nav ul li a:hover { color: rgba(15,95,55,0.8); }
+
+.header .logo { 
+  font-size: 1.8rem; 
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+  }
+
+.header nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.header nav ul li { margin-left: 30px; position: relative; }
+.header nav ul li a { color: #fff; text-decoration: none; transition: color 0.3s; }
+.header nav ul li a:hover { color: #00ff7f; }
+.header nav ul li a.active { color: #00ff7f; font-weight: bold; }
+
+/* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: linear-gradient(90deg, rgba(13,31,24,0.8), rgba(15,95,55,0.8));
+  min-width: 180px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+  z-index: 1000;
+  border-radius: 8px;
+  border: 1px solid rgba(15,95,55,0.3);
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  color: #fff;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  transition: all 0.3s;
+  border-bottom: 1px solid rgba(15,95,55,0.2);
+}
+
+.dropdown-content a:last-child {
+  border-bottom: none;
+}
+
+.dropdown-content a:hover {
+  color: rgba(15,95,55,0.8);
+}
+
+.dropdown.active .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown:hover > a,
+.dropdown.active > a {
+  color: rgba(15,95,55,0.8);
+}
 
 /* ==== Wrapper Form ==== */
 .wrapper {
@@ -322,17 +394,27 @@ span.error-msg { color:red; font-size:12px; }
 </div>
 
 <div class="header">
-  <div class="logo">Futurix</div>
+  <a href="index.html" class="logo">Futurix</a>
   <nav>
     <ul>
-      <li><a href="index_okhra.html">Accueil</a></li>
+      <li><a href="index.html" class="active">Accueil</a></li>
       <li><a href="about.html">À propos</a></li>
       <li><a href="projects.html">Projets</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a href="connect.html">Connecter</a></li>
+      <?php if ($isLoggedIn && !empty($loggedInUsername)): ?>
+        <li class="dropdown" id="profileDropdown">
+          <a href="mon_profil.php" onclick="event.preventDefault(); toggleDropdown(); return false;">Mon Profil ▼</a>
+          <div class="dropdown-content">
+            <a href="mon_profil.php">Mon Profil</a>
+            <a href="frontoffice.php?view=mine">Mes idées</a>
+            <a href="frontoffice.php?view=all">Toutes les idées</a>
+            <a href="#" onclick="handleLogout(); return false;">Déconnexion</a>
+          </div>
+        </li>
+      <?php endif; ?>
     </ul>
   </nav>
-</div>
+  </div>
 
 <div class="wrapper">
   <h1 style="text-align:center; margin-bottom:15px;">Soumettre une idée</h1>
@@ -380,7 +462,7 @@ span.error-msg { color:red; font-size:12px; }
     <input type="range" id="priority" name="priority" min="0" max="100" value="50" step="25">
 
     <label for="email">Email :</label>
-    <input type="email" id="email" name="email" placeholder="votre.email@example.com">
+    <input type="email" id="email" name="email" value="<?= htmlspecialchars($_SESSION['email'] ?? '') ?>" readonly style="background-color: rgba(15,95,55,0.2); cursor: not-allowed;">
     <span id="errorEmail" class="error-msg"></span>
 
     <label for="file">Télécharger un fichier :</label>
@@ -604,7 +686,6 @@ document.getElementById('ideeForm').addEventListener('submit', function(e){
   let category = document.getElementById('category').value;
   let impact = document.getElementById('impact').value;
   let importance = document.getElementById('importance').value.trim();
-  let email = document.getElementById('email').value.trim();
   let fileInput = document.getElementById('file');
 
   let hasError = false;
@@ -613,8 +694,6 @@ document.getElementById('ideeForm').addEventListener('submit', function(e){
   if(category===""){ document.getElementById('errorCategory').innerText='Veuillez sélectionner une catégorie.'; hasError=true;}
   if(impact===""){ document.getElementById('errorImpact').innerText='Veuillez sélectionner un niveau d\'impact.'; hasError=true;}
   if(importance.length<10){ document.getElementById('errorImportance').innerText='Expliquez pourquoi cette idée est importante.'; hasError=true;}
-  if(email === ""){ document.getElementById('errorEmail').innerText='Veuillez entrer votre adresse email.'; hasError=true;}
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ document.getElementById('errorEmail').innerText='Veuillez entrer une adresse email valide.'; hasError=true;}
 
   for(let f of fileInput.files){
     if(f.size > 5*1024*1024){ document.getElementById('errorFile').innerText='Chaque fichier doit faire moins de 5MB.'; hasError=true; }
@@ -649,7 +728,29 @@ document.getElementById('ideeForm').addEventListener('submit', function(e){
     document.getElementById('formMessage').innerText='Veuillez corriger les erreurs.';
   }
 });
-</script>
 
+// Dropdown menu toggle
+function toggleDropdown() {
+  const dropdown = document.getElementById('profileDropdown');
+  dropdown.classList.toggle('active');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(event) {
+  const dropdown = document.getElementById('profileDropdown');
+  if (dropdown && !dropdown.contains(event.target)) {
+    dropdown.classList.remove('active');
+  }
+});
+
+// Handle logout
+function handleLogout() {
+  if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+    window.location.href = 'login.php';
+  }
+}
+</script>
+<script src="music-player.js"></script>
+<script src="fullscreen-button.js"></script>
 </body>
 </html>

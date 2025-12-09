@@ -279,7 +279,7 @@ function sendEmailViaOutlook($to, $subject, $message) {
 
 // Vérifier si l'utilisateur est connecté
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
-    header('Location: login.php');
+    header('Location: login1.php');
     exit;
 }
 
@@ -411,10 +411,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 // CORRECTION: Récupération des données avec jointure correcte
 if(isset($_SERVER['HTTP_ACCEPT']) && $_SERVER['HTTP_ACCEPT'] === 'application/json'){
     $stmt = $pdo->query("
-        SELECT idee.*, categorie.nom_cat, users.username 
+        SELECT idee.*, categorie.nom_cat
         FROM idee 
-        LEFT JOIN categorie ON idee.id = categorie.id1 
-        LEFT JOIN users ON idee.email = users.email
+        LEFT JOIN categorie ON idee.id = categorie.id1
         ORDER BY idee.id DESC
     ");
     $idees = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -531,7 +530,6 @@ if(isset($_SERVER['HTTP_ACCEPT']) && $_SERVER['HTTP_ACCEPT'] === 'application/js
                         <div class="dropdown-menu dropdown-menu-end bg-secondary border-0 rounded-0 rounded-bottom m-0">
                             <a href="#" class="dropdown-item">Mon Profil</a>
                             <a href="#" class="dropdown-item">Paramètres</a>
-                            <a href="logout.php" class="dropdown-item">Déconnexion</a>
                         </div>
                     </div>
                 </div>
@@ -1015,15 +1013,20 @@ if(isset($_SERVER['HTTP_ACCEPT']) && $_SERVER['HTTP_ACCEPT'] === 'application/js
         const categorieAffichage = i.categorie_affichage || i.categorie;
         
         const username = i.username || 'Non assigné';
+        const titre = i.titre || '-';
+        const impact = i.impact || '-';
+        const priorite = i.niveau_priorite !== null && i.niveau_priorite !== undefined ? i.niveau_priorite : '-';
+        const importance = i.importance || '-';
+        const categorieDisplay = categorieAffichage || '-';
         tr.innerHTML = `
           <td>${i.id}</td>
           <td>${username}</td>
-          <td>${i.titre}</td>
-          <td>${categorieAffichage}</td>
-          <td>${i.impact}</td>
-          <td>${i.niveau_priorite}</td>
-          <td>${i.importance}</td>
-          <td class="${statusClass}">${i.statut}</td>
+          <td>${titre}</td>
+          <td>${categorieDisplay}</td>
+          <td>${impact}</td>
+          <td>${priorite}</td>
+          <td>${importance}</td>
+          <td class="${statusClass}">${i.statut || 'En attente'}</td>
           <td>
             <button class="btn btn-sm btn-success" onclick="updateStatus(${i.id}, 'Approuvé')">Approuver</button>
             <button class="btn btn-sm btn-warning" onclick="updateStatus(${i.id}, 'En attente')">En attente</button>
@@ -1162,19 +1165,23 @@ if(isset($_SERVER['HTTP_ACCEPT']) && $_SERVER['HTTP_ACCEPT'] === 'application/js
         else if(i.statut === 'Rejeté') statusClass = 'status-rejected';
         
         // Utiliser categorie_affichage pour l'affichage correct
-        const categorieAffichage = i.categorie_affichage || i.categorie;
+        const categorieAffichage = i.categorie_affichage || i.categorie || '-';
         const username = i.username || 'Non assigné';
+        const titre = i.titre || '-';
+        const impact = i.impact || '-';
+        const priorite = i.niveau_priorite !== null && i.niveau_priorite !== undefined ? i.niveau_priorite : '-';
+        const importance = i.importance || '-';
         
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${i.id}</td>
           <td>${username}</td>
-          <td>${i.titre}</td>
+          <td>${titre}</td>
           <td>${categorieAffichage}</td>
-          <td>${i.impact}</td>
-          <td>${i.niveau_priorite}</td>
-          <td>${i.importance}</td>
-          <td class="${statusClass}">${i.statut}</td>
+          <td>${impact}</td>
+          <td>${priorite}</td>
+          <td>${importance}</td>
+          <td class="${statusClass}">${i.statut || 'En attente'}</td>
         `;
         tbody.appendChild(tr);
       });

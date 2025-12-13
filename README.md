@@ -55,7 +55,9 @@ Futurix crée un pont entre les idées et leur réalisation, en réunissant une 
 2. Clonez le repository :
 ```bash
 git clone https://github.com/syrinechekki6/Futurix.git
-cd Futurix  
+cd Futurix 
+``` 
+
 
 ## Utilisation
 
@@ -76,17 +78,16 @@ Pour utiliser ce projet, vous devez disposer d’un environnement PHP fonctionne
 ```bash
 brew install php
 Linux (Ubuntu) : installez PHP via le gestionnaire de paquets :
-
-bash
+```
+```bash
 sudo apt update
 sudo apt install php
 Vérifiez l’installation de PHP :
-
-bash
+```
+```bash
 php -v
 Lancer le projet Futurix
 Placez le projet dans www (WAMP) ou htdocs (XAMPP).
-
+```
 Démarrez Apache et MySQL.
-
 Accédez au site via : http://localhost/Futurix

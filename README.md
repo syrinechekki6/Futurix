@@ -140,7 +140,7 @@ Allez sur le repository original et cliquez sur "New Pull Request" pour soumettr
 ## Licence
 
 Ce projet est sous la licence **MIT**
-Pour plus de détails, consultez le fichier LICENSE
+Pour plus de détails, consultez le fichier ## Licence
 
 ### Détails sur la licence MIT
 

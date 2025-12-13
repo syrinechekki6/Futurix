@@ -117,16 +117,20 @@ Nous remercions toutes les personnes ayant participé au développement de ce pr
 git clone https://github.com/votre-utilisateur/Futurix.git
 cd Futurix
 ```
+
 3. Créer une branche pour votre fonctionnalité :
+```bash
 git checkout -b ma-nouvelle-fonctionnalite
+```
 
-4. Commit vos changements :
+5. Commit vos changements :
+```bash
 git add .git commit -m "Ajout d'une nouvelle fonctionnalité"
-
-5. Push vers votre fork :
+```
+6. Push vers votre fork :
 git push origin ma-nouvelle-fonctionnalite
 
-6. Ouvrir une Pull Request :
+7. Ouvrir une Pull Request :
 Allez sur le repository original et cliquez sur "New Pull Request" pour soumettre vos modifications
 
 ## Licence

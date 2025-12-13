@@ -41,7 +41,6 @@ Futurix crée un pont entre les idées et leur réalisation, en réunissant une 
 - [Description](#description)
 - [Installation](#installation)
 - [Utilisation](#utilisation)
-- [Fonctionnalités](#fonctionnalités)
 - [Contributions](#contributions)
 - [Licence](#licence)
 

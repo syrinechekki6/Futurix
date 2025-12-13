@@ -117,3 +117,17 @@ Nous remercions toutes les personnes ayant participé au développement de ce pr
 git clone https://github.com/votre-utilisateur/Futurix.git
 cd Futurix
 ```
+## Licence
+
+Ce projet est sous la licence **MIT**.  
+Pour plus de détails, consultez le fichier [LICENSE](./LICENSE).
+
+### Détails sur la licence MIT
+
+La licence MIT est une licence open‑source permissive qui permet :
+- d’utiliser librement le code,
+- de le modifier,
+- de le redistribuer,
+- même dans des projets commerciaux,
+
+à condition de conserver la mention de copyright et la licence originale.

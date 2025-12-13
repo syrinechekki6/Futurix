@@ -79,15 +79,17 @@ Pour utiliser ce projet, vous devez disposer d’un environnement PHP fonctionne
 brew install php
 Linux (Ubuntu) : installez PHP via le gestionnaire de paquets :
 ```
+- **Linux (Ubuntu)** : installez PHP via le gestionnaire de paquets :
 ```bash
 sudo apt update
 sudo apt install php
 Vérifiez l’installation de PHP :
 ```
+3. Téléchargez PHP depuis le site officiel : 
 ```bash
 php -v
-Lancer le projet Futurix
-Placez le projet dans www (WAMP) ou htdocs (XAMPP).
 ```
+4. Lancer le projet Futurix : 
+Placez le projet dans www (WAMP) ou htdocs (XAMPP).
 Démarrez Apache et MySQL.
 Accédez au site via : http://localhost/Futurix

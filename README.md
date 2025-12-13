@@ -45,3 +45,14 @@ Futurix crée un pont entre les idées et leur réalisation, en réunissant une 
 - [Contributions](#contributions)
 - [Licence](#licence)
 
+## Installation
+
+1. Clonez le repository :
+```bash
+git clone https://github.com/syrinechekki6/Futurix.git
+cd Futurix
+
+2. Si vous utilisez WAMP ou XAMPP :
+Placez le projet dans le dossier www (WAMP) ou htdocs (XAMPP).
+Démarrez Apache et MySQL depuis l’interface de WAMP/XAMPP.
+Accédez au projet via : http://localhost/Futurix

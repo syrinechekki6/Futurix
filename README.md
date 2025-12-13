@@ -119,7 +119,6 @@ cd Futurix
 ## Licence
 
 Ce projet est sous la licence **MIT**.  
-Pour plus de détails, consultez le fichier [LICENSE](./LICENSE).
 
 ### Détails sur la licence MIT
 

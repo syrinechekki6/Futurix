@@ -130,4 +130,4 @@ La licence MIT est une licence open‑source permissive qui permet :
 - de le redistribuer,
 - même dans des projets commerciaux,
 
-à condition de conserver la mention de copyright et la licence originale.
+

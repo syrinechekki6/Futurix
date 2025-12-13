@@ -141,7 +141,7 @@ Allez sur le repository original et cliquez sur "New Pull Request" pour soumettr
 
 Ce projet est sous la licence **MIT**
 Pour plus de détails, consultez le fichier :  
-[LICENSE](https://github.com/syrinechekki6/Futurix/blob/main/LICENSE)
+[License](https://github.com/syrinechekki6/Futurix/blob/main/License)
 
 ### Détails sur la licence MIT
 

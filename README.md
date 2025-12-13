@@ -93,3 +93,27 @@ php -v
 Placez le projet dans www (WAMP) ou htdocs (XAMPP).
 Démarrez Apache et MySQL.
 Accédez au site via : http://localhost/Futurix
+
+## Contributions
+
+Nous remercions toutes les personnes ayant participé au développement de ce projet.
+
+### Contributeurs
+
+- **Sinda Dhaou** – gestion de la communication interne
+- **Ghada souissi** – gestion des evenements et des sponsors
+- **Syrine Chekki** – Soumission et gestion des idées 
+- **Ahmed marnoui** – gestion user
+- **Yassine amri** – Gestion des dons et contributions 
+- **Yassine belgacem** – Gestion d'articles et des commantaires
+
+### Comment contribuer ?
+
+1. **Forker le projet**  
+   Cliquez sur le bouton **Fork** en haut à droite de la page GitHub pour créer une copie du projet dans votre compte.
+
+2. **Cloner votre fork** :
+```bash
+git clone https://github.com/votre-utilisateur/Futurix.git
+cd Futurix
+```

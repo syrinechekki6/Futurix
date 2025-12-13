@@ -7,33 +7,41 @@ Futurix est une plateforme web collaborative qui connecte trois acteurs essentie
 les innovateurs, les entreprises sponsors et les donateurs.  
 L’objectif du projet est de transformer des idées citoyennes en actions concrètes, en facilitant la mise en relation entre ceux qui proposent des solutions et ceux qui souhaitent contribuer à leur réalisation.
 
- Objectif du projet
+ Objectif du projet :
 Futurix vise à encourager l’innovation citoyenne et à créer un impact réel et durable.  
 La plateforme permet à chacun de proposer une idée, de soutenir un projet ou de financer une initiative qui contribue à améliorer la société.
 
- Problème résolu
+ Problème résolu : 
 Futurix répond à plusieurs besoins :
 - Donner aux citoyens un espace pour soumettre leurs idées et projets.
 - Offrir aux entreprises un moyen simple de sponsoriser des initiatives vérifiées.
 - Permettre aux donateurs de contribuer en toute transparence et de suivre l’impact réel de leurs dons.
 - Centraliser les projets, les propositions et les financements dans un seul système clair et accessible.
 
- Fonctionnalités principales
+ Fonctionnalités principales :
 
- Pour les Innovateurs (Citoyens)
+ .Pour les Innovateurs (Citoyens):
 - Soumettre une idée ou un problème à résoudre.  
 - Ajouter une description, une photo et une estimation du coût de réparation ou de réalisation.  
 - Suivre l’évolution de leur projet du début à la fin.
 
- Pour les Entreprises (Sponsors)
+ .Pour les Entreprises (Sponsors):
 - Accéder à un portefeuille de projets vérifiés.  
 - Proposer des solutions, des partenariats ou des financements.  
 - Suivre l’impact de leurs contributions en temps réel.
 
- Pour les Donateurs
+ .Pour les Donateurs:
 - Parcourir les projets disponibles.  
 - Choisir ceux qui correspondent à leurs valeurs.  
 - Faire un don en toute confiance grâce à une transparence totale sur l’utilisation des fonds.
 
 Futurix crée un pont entre les idées et leur réalisation, en réunissant une communauté engagée pour un avenir meilleur.
+
+## Table des Matières
+- [Description](#description)
+- [Installation](#installation)
+- [Utilisation](#utilisation)
+- [Fonctionnalités](#fonctionnalités)
+- [Contributions](#contributions)
+- [Licence](#licence)
 

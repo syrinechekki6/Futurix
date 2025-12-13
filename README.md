@@ -123,20 +123,24 @@ cd Futurix
 git checkout -b ma-nouvelle-fonctionnalite
 ```
 
-5. Commit vos changements :
+4. Commit vos changements :
 ```bash
 git add .git commit -m "Ajout d'une nouvelle fonctionnalité"
 ```
-6. Push vers votre fork :
+5. Push vers votre fork :
+```bash
 git push origin ma-nouvelle-fonctionnalite
+```
 
-7. Ouvrir une Pull Request :
+6. Ouvrir une Pull Request :
+```bash
 Allez sur le repository original et cliquez sur "New Pull Request" pour soumettre vos modifications
+```
 
 ## Licence
 
 Ce projet est sous la licence **MIT**
-
+Pour plus de détails, consultez le fichier **LICENSE
 
 ### Détails sur la licence MIT
 

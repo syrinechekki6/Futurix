@@ -109,16 +109,30 @@ Nous remercions toutes les personnes ayant participé au développement de ce pr
 ### Comment contribuer ?
 
 1. **Forker le projet**  
-   Cliquez sur le bouton **Fork** en haut à droite de la page GitHub pour créer une copie du projet dans votre compte.
+   Cliquez sur le bouton **Fork** en haut à droite de la page GitHub pour créer une copie du projet dans votre compte
+   Lien du repository : https://github.com/syrinechekki6/Futurix
 
 2. **Cloner votre fork** :
 ```bash
 git clone https://github.com/votre-utilisateur/Futurix.git
 cd Futurix
 ```
+3. **Créer une branche pour votre fonctionnalité :
+git checkout -b ma-nouvelle-fonctionnalite
+
+4. **Commit vos changements :
+git add .git commit -m "Ajout d'une nouvelle fonctionnalité"
+
+5. **Push vers votre fork :
+git push origin ma-nouvelle-fonctionnalite
+
+6. **Ouvrir une Pull Request :
+Allez sur le repository original et cliquez sur "New Pull Request" pour soumettre vos modifications
+
 ## Licence
 
-Ce projet est sous la licence **MIT**.  
+Ce projet est sous la licence **MIT**
+
 
 ### Détails sur la licence MIT
 

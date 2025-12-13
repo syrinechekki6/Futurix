@@ -57,3 +57,36 @@ Futurix crée un pont entre les idées et leur réalisation, en réunissant une 
 git clone https://github.com/syrinechekki6/Futurix.git
 cd Futurix  
 
+## Utilisation
+
+Pour utiliser ce projet, vous devez disposer d’un environnement PHP fonctionnel.
+
+### Installation de PHP
+
+1. Téléchargez PHP depuis le site officiel :  
+   https://www.php.net/downloads.php
+
+2. Installez PHP selon votre système d’exploitation :
+
+- **Windows** : utilisez XAMPP ou WampServer  
+  https://www.apachefriends.org/fr/index.html  
+  http://www.wampserver.com/
+
+- **macOS** : installez Homebrew puis exécutez :  
+```bash
+brew install php
+Linux (Ubuntu) : installez PHP via le gestionnaire de paquets :
+
+bash
+sudo apt update
+sudo apt install php
+Vérifiez l’installation de PHP :
+
+bash
+php -v
+Lancer le projet Futurix
+Placez le projet dans www (WAMP) ou htdocs (XAMPP).
+
+Démarrez Apache et MySQL.
+
+Accédez au site via : http://localhost/Futurix

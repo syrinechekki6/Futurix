@@ -91,7 +91,7 @@ php -v
 4. Lancer le projet Futurix : 
 Placez le projet dans www (WAMP) ou htdocs (XAMPP).
 Démarrez Apache et MySQL.
-Accédez au site via : http://localhost/Futurix
+Accédez au site via : http://localhost/Integration2
 
 ## Contributions
 
